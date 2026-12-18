@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081120">
+  <title>Automatisation de contenu — Publiez et diffusez en pilote automatique</title>
+  <meta name="description" content="Publiez vos articles et dominez Facebook en pilote automatique. Automatisation de contenu avec Make.com ou des scripts sur mesure. Audit gratuit.">
+
+  <!--
+    ============================================================
+    À PERSONNALISER AVANT PUBLICATION
+    ============================================================
+    Ouvrez le script en bas de cette page (balise script) et modifiez le bloc
+    « RÉGLAGES À PERSONNALISER » :
+
+      BRAND_NAME
+      VIDEO_PRINCIPALE_URL
+      VIDEO_DEMO_1 / VIDEO_DEMO_2 / VIDEO_DEMO_3
+      GOOGLE_SHEET_WEBHOOK_URL
+      CTA_LINK
+      CONTACT_EMAIL
+      WHATSAPP_URL
+      CALENDLY_URL
+      LINKEDIN_URL
+      FACEBOOK_URL
+
+    Le guide complet est fourni avec ce fichier.
+    ============================================================
+  -->
+
+  <style>
+    /* ============================================================
+       1. TOKENS & BASE
+       ============================================================ */
+    :root {
+      --ink: #0a1424;
+      --ink-2: #101f35;
+      --ink-soft: #334155;
+      --paper: #fbf9f5;
+      --white: #ffffff;
+      --line: #e8e1d6;
+      --line-strong: #d8cfc1;
+      --muted: #5d687c;
+      --muted-light: #b9c4d6;
+      --accent: #ff5a36;
+      --accent-dark: #c93d1c;
+      --accent-soft: #ffe4db;
+      --lime: #c7f36b;
+      --success: #18794e;
+      --danger: #b42318;
+      --container: 1160px;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(10, 20, 36, 0.08);
+      --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img,
+    svg,
+    iframe {
+      display: block;
+    }
+
+    iframe {
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid #2f6fed;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + 48px);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(10, 20, 36, 0.2);
+      transform: translateY(-150%);
+      transition: transform 0.18s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .icon {
+      width: 1.1em;
+      height: 1.1em;
+      flex: 0 0 auto;
+    }
+
+    /* ============================================================
+       2. BOUTONS, LABELS & MICRO-ÉLÉMENTS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 50px;
+      padding: 0.85rem 1.35rem;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 12px 28px rgba(255, 90, 54, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: #ff7353;
+      box-shadow: 0 16px 34px rgba(255, 90, 54, 0.34);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: #17263f;
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-quiet {
+      border-color: var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .btn-quiet:hover {
+      background: var(--paper);
+    }
+
+    .btn-sm {
+      min-height: 42px;
+      padding: 0.6rem 1.05rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-lg {
+      min-height: 56px;
+      padding: 1rem 1.65rem;
+      font-size: 1rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn .icon-arrow {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.18s ease;
+    }
+
+    .btn:hover .icon-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn[disabled] {
+      cursor: wait;
+      opacity: 0.78;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .btn.is-loading .spinner {
+      display: inline-block;
+    }
+
+    .btn.is-loading .icon-arrow {
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.05rem;
+      color: var(--accent-dark);
+      font-size: 0.71rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .eyebrow--light {
+      color: var(--lime);
+    }
+
+    .eyebrow--ink {
+      color: rgba(10, 20, 36, 0.85);
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(70px, 9vw, 118px) 0;
+    }
+
+    .section--paper {
+      background: var(--paper);
+    }
+
+    .section--white {
+      background: var(--white);
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    .section-head--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-head--center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head--center .section-lead {
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .section-lead {
+      max-width: 66ch;
+      margin-top: 1.15rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      line-height: 1.68;
+    }
+
+    .heading-sub {
+      display: block;
+      color: #6c7586;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      max-width: 100%;
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tag--neutral {
+      background: #f2ede4;
+      color: #665d50;
+    }
+
+    .tag--lime {
+      border: 1px solid rgba(199, 243, 107, 0.2);
+      background: rgba(199, 243, 107, 0.12);
+      color: #d8ff8a;
+    }
+
+    .tag--outline {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: #5e574d;
+    }
+
+    .tag--outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #e6edf8;
+    }
+
+    /* ============================================================
+       3. HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: clamp(56px, 7vw, 86px);
+      background:
+        radial-gradient(900px 520px at 86% 8%, rgba(255, 90, 54, 0.2), transparent 61%),
+        radial-gradient(720px 440px at 2% 100%, rgba(66, 111, 255, 0.16), transparent 66%),
+        linear-gradient(180deg, #081120 0%, #0b1627 100%);
+      color: var(--white);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 62% 30%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 62% 30%, #000 0%, transparent 72%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding-top: 22px;
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      max-width: 190px;
+      overflow: hidden;
+      font-size: 1rem;
+      line-height: 1.2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.55rem;
+    }
+
+    .nav-links a {
+      color: #c8d3e2;
+      font-size: 0.86rem;
+      font-weight: 650;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2.2rem, 5vw, 4.8rem);
+      align-items: center;
+      padding-top: clamp(2.5rem, 6vw, 4.8rem);
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.15vw, 4.35rem);
+      line-height: 0.99;
+      letter-spacing: -0.05em;
+    }
+
+    .hero h1 .text-accent {
+      display: block;
+      color: #ff7958;
+    }
+
+    .hero .lead {
+      max-width: 56ch;
+      margin-top: 1.35rem;
+      color: #c2ccdc;
+      font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+      line-height: 1.68;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tool-list li {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #dce4f0;
+      font-size: 0.74rem;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.75rem;
+    }
+
+    .microcopy {
+      margin-top: 0.85rem;
+      color: #94a3b9;
+      font-size: 0.77rem;
+      line-height: 1.55;
+    }
+
+    .hero-media {
+      position: relative;
+      min-width: 0;
+    }
+
+    .video-shell {
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      background: #0a1322;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.08), transparent 57%),
+        linear-gradient(135deg, #13223a 0%, #0a1322 72%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .video-placeholder::before {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.35;
+      content: "";
+      pointer-events: none;
+    }
+
+    .video-placeholder > * {
+      position: relative;
+    }
+
+    .play-dot {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 0.85rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 0 0 9px rgba(255, 90, 54, 0.12);
+    }
+
+    .placeholder-title {
+      font-size: 0.95rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .placeholder-hint {
+      max-width: 34ch;
+      margin-top: 0.3rem;
+      color: #93a3ba;
+      font-size: 0.73rem;
+      line-height: 1.55;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      padding: 0.95rem 0.5rem 0.25rem;
+      color: #b9c5d7;
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
+
+    .video-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #e9f8c8;
+      font-size: 0.64rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(199, 243, 107, 0.12);
+    }
+
+    .flow-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .flow-node {
+      flex: 1 1 0;
+      color: #d9e3f1;
+      font-size: 0.7rem;
+      font-weight: 650;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .flow-node--accent {
+      color: #d8ff8a;
+    }
+
+    .flow-arrow {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      color: #6e819b;
+    }
+
+    /* ============================================================
+       4. PROBLÈME / SOLUTION
+       ============================================================ */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+
+    .compare-card {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.4rem, 2.4vw, 2.2rem);
+      border-radius: 24px;
+    }
+
+    .compare-card--problem {
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 14px 38px rgba(10, 20, 36, 0.04);
+    }
+
+    .compare-card--solution {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 28px 60px rgba(10, 20, 36, 0.18);
+    }
+
+    .vs {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.63rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 16px rgba(10, 20, 36, 0.08);
+    }
+
+    .compare-head h3 {
+      margin-top: 1rem;
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+    }
+
+    .compare-list {
+      display: grid;
+      gap: 1.1rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .compare-list li {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 0.8rem;
+      align-items: start;
+    }
+
+    .point-marker {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.66rem;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .compare-card--problem .point-marker {
+      background: #f4efe6;
+      color: #756b5c;
+    }
+
+    .compare-card--solution .point-marker {
+      background: rgba(199, 243, 107, 0.14);
+      color: #d8ff8a;
+    }
+
+    .point-text strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.96rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      line-height: 1.38;
+    }
+
+    .point-text p {
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.62;
+    }
+
+    .compare-card--solution .point-text p {
+      color: #b8c4d6;
+    }
+
+    .insight {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      margin-top: 1.8rem;
+      padding: 1.25rem 1.45rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 16px 16px 0;
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(10, 20, 36, 0.04);
+    }
+
+    .insight-mark {
+      flex: 0 0 auto;
+      color: var(--accent-dark);
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 0.8;
+    }
+
+    .insight p {
+      color: #344054;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .insight strong {
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       5. DÉMONSTRATIONS
+       ============================================================ */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .demo-card:hover {
+      box-shadow: 0 24px 54px rgba(10, 20, 36, 0.09);
+      transform: translateY(-4px);
+    }
+
+    .demo-media {
+      background: var(--ink);
+    }
+
+    .video-frame--demo {
+      border-radius: 0;
+    }
+
+    .video-frame--demo .play-dot {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 0.65rem;
+    }
+
+    .video-frame--demo .placeholder-hint {
+      display: none;
+    }
+
+    .demo-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.3rem 1.35rem 1.45rem;
+    }
+
+    .demo-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .demo-num {
+      color: #6f6558;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .demo-card h3 {
+      font-size: clamp(1.18rem, 1.6vw, 1.36rem);
+    }
+
+    .demo-card p {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    .demo-note {
+      display: flex;
+      gap: 0.65rem;
+      max-width: 780px;
+      margin: 2rem auto 0;
+      padding: 1rem 1.1rem;
+      border: 1px dashed #dcd3c5;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.62;
+    }
+
+    .demo-note .icon {
+      margin-top: 0.15rem;
+      color: var(--accent-dark);
+    }
+
+    /* ============================================================
+       6. OFFRES
+       ============================================================ */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      align-items: stretch;
+    }
+
+    .offer-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: clamp(1.5rem, 2.7vw, 2.3rem);
+      border-radius: 26px;
+    }
+
+    .offer-card--light {
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .offer-card--dark {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(430px 260px at 100% 0%, rgba(255, 90, 54, 0.2), transparent 66%),
+        var(--ink);
+      color: var(--white);
+      box-shadow: 0 30px 64px rgba(10, 20, 36, 0.2);
+    }
+
+    .offer-card--dark::before {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.23;
+      content: "";
+      pointer-events: none;
+    }
+
+    .offer-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .offer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .offer-note {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .offer-card--dark .offer-note {
+      color: #aebbd0;
+    }
+
+    .offer-card h3 {
+      margin-top: 1.2rem;
+      font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+      letter-spacing: -0.04em;
+    }
+
+    .offer-h3-soft {
+      color: var(--accent-dark);
+    }
+
+    .offer-card--dark .offer-h3-soft {
+      color: #ff8a6b;
+    }
+
+    .offer-lead {
+      max-width: 47ch;
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .offer-card--dark .offer-lead {
+      color: #b9c6d9;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 0.72rem;
+      margin: 1.45rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.89rem;
+      line-height: 1.58;
+    }
+
+    .feature-list .icon {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.25rem;
+      color: var(--accent-dark);
+    }
+
+    .offer-card--dark .feature-list .icon {
+      color: var(--lime);
+    }
+
+    .offer-bottom {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1.4rem;
+    }
+
+    .offer-fit {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.58;
+    }
+
+    .offer-card--dark .offer-fit {
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #aebbd0;
+    }
+
+    .offer-fit strong {
+      color: var(--ink);
+    }
+
+    .offer-card--dark .offer-fit strong {
+      color: #e7eef9;
+    }
+
+    .offer-bottom .btn {
+      width: 100%;
+    }
+
+    .offer-footnote {
+      max-width: 780px;
+      margin: 1.6rem auto 0;
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.62;
+      text-align: center;
+    }
+
+    /* ============================================================
+       7. MÉTHODE
+       ============================================================ */
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .steps::before {
+      position: absolute;
+      top: 28px;
+      right: 16%;
+      left: 16%;
+      z-index: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ded5c7 12%, #ded5c7 88%, transparent);
+      content: "";
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      padding: 0 0.7rem;
+      text-align: center;
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      box-shadow: 0 10px 22px rgba(10, 20, 36, 0.06);
+    }
+
+    .step-kicker {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      color: #6f6558;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .step h3 {
+      font-size: 1.3rem;
+    }
+
+    .step p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    .section-cta {
+      margin-top: 2.4rem;
+      text-align: center;
+    }
+
+    /* ============================================================
+       8. AUDIT + FORMULAIRE
+       ============================================================ */
+    .audit {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(70px, 9vw, 118px) 0;
+      background:
+        radial-gradient(780px 520px at 100% 0%, rgba(255, 90, 54, 0.2), transparent 62%),
+        radial-gradient(640px 400px at 0% 100%, rgba(66, 111, 255, 0.14), transparent 66%),
+        #081120;
+      color: var(--white);
+    }
+
+    .audit::before {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 72%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .audit-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .audit h2 .accent-soft {
+      display: block;
+      color: #ff8a6b;
+    }
+
+    .audit-lead {
+      max-width: 54ch;
+      margin-top: 1.15rem;
+      color: #c0ccde;
+      font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+      line-height: 1.7;
+    }
+
+    .audit-list {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1.7rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .audit-list li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      color: #e4ebf5;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .audit-list .audit-check {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      margin-top: 0.14rem;
+      border-radius: 50%;
+      background: rgba(199, 243, 107, 0.13);
+      color: var(--lime);
+    }
+
+    .audit-list .audit-check .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .audit-contact {
+      margin-top: 1.6rem;
+      color: #a9b7cb;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .audit-contact a {
+      color: var(--white);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-underline-offset: 3px;
+    }
+
+    .audit-contact a:hover {
+      text-decoration-color: var(--white);
+    }
+
+    .form-card {
+      position: relative;
+      padding: clamp(1.3rem, 3vw, 2.1rem);
+      border-radius: 24px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.35);
+    }
+
+    .form-head h3 {
+      font-size: 1.55rem;
+      letter-spacing: -0.035em;
+    }
+
+    .form-head p {
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .form-context {
+      margin-top: 1rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #ffd9c9;
+      border-radius: 10px;
+      background: #fff2ec;
+      color: #7a2e16;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .form-context strong {
+      font-weight: 750;
+    }
+
+    .hp-field {
+      position: absolute;
+      top: auto;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #2e3a4d;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    .required {
+      color: var(--accent-dark);
+    }
+
+    .field input {
+      width: 100%;
+      height: 50px;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid #dce2ea;
+      border-radius: 11px;
+      background: #fbfcfe;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.2;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .field input::placeholder {
+      color: #68758a;
+    }
+
+    .field input:hover {
+      border-color: #c6cfdb;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(255, 90, 54, 0.14);
+      outline: none;
+    }
+
+    .form-card .btn-block {
+      margin-top: 1.1rem;
+    }
+
+    .form-status {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .form-status.is-error {
+      border: 1px solid #f6d0cb;
+      background: #fef1ef;
+      color: #8a1c13;
+    }
+
+    .form-status.is-info {
+      border: 1px solid #d5e2ff;
+      background: #eef4ff;
+      color: #1d3a75;
+    }
+
+    .privacy {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      margin-top: 1rem;
+      color: #68758a;
+      font-size: 0.73rem;
+      line-height: 1.55;
+    }
+
+    .privacy .icon {
+      width: 15px;
+      height: 15px;
+      margin-top: 0.17rem;
+      flex: 0 0 auto;
+      color: #5d687c;
+    }
+
+    .form-success {
+      padding: 1rem 0.2rem 0.4rem;
+      text-align: center;
+    }
+
+    .success-icon {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: #eaf8f0;
+      color: #177245;
+    }
+
+    .success-icon .icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .form-success h3 {
+      font-size: 1.6rem;
+    }
+
+    .form-success p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    .form-success .btn {
+      margin-top: 1.15rem;
+    }
+
+    /* ============================================================
+       9. CTA FINAL + FOOTER
+       ============================================================ */
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(44px, 6vw, 72px) 0;
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .final-cta::before {
+      position: absolute;
+      top: -130px;
+      right: -80px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(10, 20, 36, 0.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 60px rgba(10, 20, 36, 0.035), 0 0 0 120px rgba(10, 20, 36, 0.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .final-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .final-cta .eyebrow {
+      margin-bottom: 0.7rem;
+      color: rgba(10, 20, 36, 0.85);
+    }
+
+    .final-cta h2 {
+      max-width: 22ch;
+      font-size: clamp(1.9rem, 3.4vw, 3rem);
+    }
+
+    .final-actions {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .final-link {
+      color: #1b2433;
+      font-size: 0.81rem;
+      font-weight: 650;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer {
+      padding: 2.2rem 0 1.5rem;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-brand .brand {
+      color: var(--ink);
+    }
+
+    .footer-brand .brand-mark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .footer-brand p {
+      max-width: 38ch;
+      margin-top: 0.6rem;
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem 1.2rem;
+    }
+
+    .footer-links a {
+      color: #2a3648;
+      font-size: 0.79rem;
+      font-weight: 650;
+      line-height: 1.6;
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-top: 1.1rem;
+      color: #5d687c;
+      font-size: 0.71rem;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       10. RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1020px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.7rem;
+        align-items: start;
+      }
+
+      .hero-copy {
+        max-width: 830px;
+      }
+
+      .hero-media {
+        width: 100%;
+        max-width: 790px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 680px;
+        margin-inline: auto;
+      }
+
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 680px;
+        margin-inline: auto;
+        gap: 1.9rem;
+      }
+
+      .steps::before {
+        display: none;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 1.1rem;
+        align-items: start;
+        padding: 0;
+        text-align: left;
+      }
+
+      .step-num {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .compare-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .vs {
+        display: none;
+      }
+
+      .offer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .audit-grid {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .audit-copy {
+        max-width: 720px;
+      }
+
+      .form-card {
+        width: 100%;
+        max-width: 680px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .final-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .final-actions {
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding-inline: 18px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding-bottom: 60px;
+      }
+
+      .site-header {
+        padding-top: 17px;
+      }
+
+      .brand-name {
+        max-width: 145px;
+        font-size: 0.92rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 0.72rem;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 100%;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .field--full {
+        grid-column: auto;
+      }
+
+      .compare-card,
+      .form-card,
+      .offer-card {
+        border-radius: 20px;
+      }
+
+      .form-card {
+        padding: 1.15rem;
+      }
+
+      .video-shell {
+        padding: 7px;
+        border-radius: 22px;
+      }
+
+      .video-frame {
+        border-radius: 14px;
+      }
+
+      .flow-strip {
+        padding: 0.65rem 0.6rem;
+      }
+
+      .flow-node {
+        font-size: 0.64rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .step {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 0.9rem;
+      }
+
+      .step-num {
+        width: 48px;
+        height: 48px;
+      }
+
+      .step h3 {
+        font-size: 1.2rem;
+      }
+
+      .insight {
+        padding: 1.1rem 1.15rem;
+      }
+
+      .form-success h3 {
+        font-size: 1.45rem;
+      }
+
+      .final-actions,
+      .final-actions .btn {
+        width: 100%;
+      }
+
+      .final-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-cta {
+        padding-inline: 0.85rem;
+      }
+
+      .brand-name {
+        max-width: 115px;
+      }
+
+      .flow-strip {
+        gap: 0.25rem;
+      }
+
+      .flow-arrow {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .btn:hover,
+      .demo-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Icônes réutilisables -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 10V8a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 10v6M12 7.5v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main id="contenu">
+    <!-- ============================================================
+         1. HERO
+         ============================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="site-header container">
+        <a class="brand" href="#top" aria-label="Retour en haut de la page">
+          <span class="brand-mark" data-brand-mark aria-hidden="true">VM</span>
+          <span class="brand-name" data-brand-name>Votre Marque</span>
+        </a>
+
+        <!-- REMPLACER ICI (optionnel) : les liens de navigation -->
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#probleme">Le constat</a>
+          <a href="#demos">Démonstrations</a>
+          <a href="#offres">Offres</a>
+          <a href="#methode">Méthode</a>
+        </nav>
+
+        <a class="btn btn-primary btn-sm nav-cta" href="#audit" data-cta-link>
+          Audit gratuit
+          <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </div>
+
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Génération, publication &amp; diffusion automatiques
+          </p>
+
+          <h1 id="hero-title">
+            Publiez vos articles et dominez Facebook, <span class="text-accent">en pilote automatique.</span>
+          </h1>
+
+          <p class="lead">
+            De la génération de vos articles à leur diffusion sur Facebook, tout s'enchaîne. Vous gagnez du temps, publiez avec régularité et ne faites plus rien à la main.
+            Je conçois le système qui relie votre contenu à votre audience — avec Make.com ou des scripts sur mesure — puis je vous laisse les commandes.
+          </p>
+
+          <ul class="tool-list" aria-label="Outils et technologies utilisés">
+            <li>Make.com</li>
+            <li>Python</li>
+            <li>APIs &amp; webhooks</li>
+          </ul>
+
+          <div class="hero-actions">
+            <!-- Le href est remplacé par CTA_LINK dans le script. -->
+            <a class="btn btn-primary btn-lg" href="#audit" data-cta-link>
+              Réserver mon audit gratuit
+              <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#demos">Voir les démonstrations</a>
+          </div>
+
+          <p class="microcopy">Audit de 20 minutes · Gratuit · Sans engagement</p>
+        </div>
+
+        <div class="hero-media">
+          <div class="video-shell">
+            <!-- REMPLACER ICI : la vidéo principale (variable VIDEO_PRINCIPALE_URL dans le script). -->
+            <div
+              class="video-frame"
+              id="videoPrincipale"
+              data-video="main"
+              data-video-title="Vidéo de présentation de l'automatisation"
+              data-placeholder-title="Vidéo principale à connecter"
+              data-placeholder-hint="Renseignez VIDEO_PRINCIPALE_URL dans le script pour afficher la démonstration."
+            ></div>
+
+            <div class="video-meta">
+              <span class="video-kicker">
+                <span class="live-dot" aria-hidden="true"></span>
+                En vidéo
+              </span>
+              <span>Du nouvel article à la publication Facebook.</span>
+            </div>
+          </div>
+
+          <div class="flow-strip" aria-label="Exemple de flux automatisé">
+            <span class="flow-node">Article publié</span>
+            <svg class="flow-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <span class="flow-node">Légende &amp; visuel</span>
+            <svg class="flow-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            <span class="flow-node flow-node--accent">Publication Facebook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. LE PROBLÈME VS LA SOLUTION
+         ============================================================ -->
+    <section class="section section--paper" id="probleme" aria-labelledby="probleme-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Avant / après
+          </p>
+          <h2 id="probleme-title">
+            Le contenu ne s'arrête pas à «&nbsp;publier&nbsp;».
+            <span class="heading-sub">La diffusion non plus.</span>
+          </h2>
+          <p class="section-lead">
+            Un article sorti, c'est un article à décliner, à programmer, à repartager. Chaque étape manuelle ajoute une raison de ne pas le faire.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card compare-card--problem">
+            <div class="compare-head">
+              <span class="tag tag--neutral">Sans système</span>
+              <h3>Votre visibilité dépend de votre temps libre.</h3>
+            </div>
+
+            <ol class="compare-list">
+              <li>
+                <span class="point-marker" aria-hidden="true">01</span>
+                <div class="point-text">
+                  <strong>Vous publiez par à-coups.</strong>
+                  <p>Un article sort quand vous avez le temps. Facebook attend souvent le suivant.</p>
+                </div>
+              </li>
+              <li>
+                <span class="point-marker" aria-hidden="true">02</span>
+                <div class="point-text">
+                  <strong>La promotion devient une corvée.</strong>
+                  <p>Trouver une accroche, préparer le visuel, recoller le lien… à chaque fois, à la main.</p>
+                </div>
+              </li>
+              <li>
+                <span class="point-marker" aria-hidden="true">03</span>
+                <div class="point-text">
+                  <strong>Votre audience ne voit qu'une partie de votre travail.</strong>
+                  <p>Les meilleurs articles restent sans relais, faute de temps ou d'attention.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <div class="vs" aria-hidden="true">VS</div>
+
+          <article class="compare-card compare-card--solution">
+            <div class="compare-head">
+              <span class="tag tag--lime">Avec votre système</span>
+              <h3>Votre visibilité tourne, même quand vous n'êtes pas devant l'écran.</h3>
+            </div>
+
+            <ul class="compare-list">
+              <li>
+                <span class="point-marker" aria-hidden="true">01</span>
+                <div class="point-text">
+                  <strong>Le rythme est tenu, sans effort.</strong>
+                  <p>Dès qu'un article est prêt, sa promotion est déclenchée automatiquement.</p>
+                </div>
+              </li>
+              <li>
+                <span class="point-marker" aria-hidden="true">02</span>
+                <div class="point-text">
+                  <strong>Chaque article a sa promotion.</strong>
+                  <p>Accroche, visuel et lien sont générés et publiés selon vos règles éditoriales.</p>
+                </div>
+              </li>
+              <li>
+                <span class="point-marker" aria-hidden="true">03</span>
+                <div class="point-text">
+                  <strong>Votre contenu travaille pour vous.</strong>
+                  <p>Vous consacrez votre temps à écrire et à décider, plus à répéter les mêmes clics.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="insight">
+          <span class="insight-mark" aria-hidden="true">“</span>
+          <p>
+            Le but n'est pas de publier plus. C'est de publier <strong>régulièrement</strong>, sans que cela repose sur votre mémoire.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. DÉMONSTRATIONS / ÉTUDES DE CAS
+         ============================================================ -->
+    <section class="section section--white" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Démonstrations
+          </p>
+          <h2 id="demos-title">Pas de promesse en l'air. Regardez le système en action.</h2>
+          <p class="section-lead">
+            Trois exemples de flux, de la publication blog jusqu'à sa promotion. Chaque carte s'ouvre directement dans la page.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="demo-media">
+              <!-- REMPLACER ICI : VIDÉO_DEMO_1 -->
+              <div
+                class="video-frame video-frame--demo"
+                data-video="demo1"
+                data-video-title="Démo 1 : scénario Make.com complet"
+                data-placeholder-title="Vidéo à connecter"
+                data-placeholder-hint=""
+              ></div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-topline">
+                <span class="demo-num">Démo 01</span>
+                <span class="tag tag--neutral">Make.com</span>
+              </div>
+              <h3>Scénario Make.com complet</h3>
+              <p>
+                Un nouvel article est détecté, la légende est préparée, le lien est vérifié, puis la publication est programmée. On regarde le scénario et ses points de contrôle.
+              </p>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-media">
+              <!-- REMPLACER ICI : VIDÉO_DEMO_2 -->
+              <div
+                class="video-frame video-frame--demo"
+                data-video="demo2"
+                data-video-title="Démo 2 : automatisation par script Python"
+                data-placeholder-title="Vidéo à connecter"
+                data-placeholder-hint=""
+              ></div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-topline">
+                <span class="demo-num">Démo 02</span>
+                <span class="tag tag--neutral">Python + API</span>
+              </div>
+              <h3>Automatisation par script Python</h3>
+              <p>
+                Le même flux, cette fois piloté par un script : lecture du CMS, adaptation du message, appel API et journal de la publication.
+              </p>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-media">
+              <!-- REMPLACER ICI : VIDÉO_DEMO_3 -->
+              <div
+                class="video-frame video-frame--demo"
+                data-video="demo3"
+                data-video-title="Démo 3 : promotion Facebook automatique"
+                data-placeholder-title="Vidéo à connecter"
+                data-placeholder-hint=""
+              ></div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-topline">
+                <span class="demo-num">Démo 03</span>
+                <span class="tag tag--neutral">Facebook</span>
+              </div>
+              <h3>Promotion Facebook automatique</h3>
+              <p>
+                La mise en forme de la publication Facebook : accroche, visuel, lien et heure de diffusion, puis contrôle du résultat.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="demo-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span>
+            Ces vidéos montrent la méthode et le type de flux. Chaque automatisation est ensuite adaptée à votre CMS, votre page et vos règles éditoriales.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. MES 2 OFFRES / APPROCHES
+         ============================================================ -->
+    <section class="section section--paper" id="offres" aria-labelledby="offres-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Deux approches
+          </p>
+          <h2 id="offres-title">
+            Choisissez la vitesse ou la liberté.
+            <span class="heading-sub">Parfois les deux.</span>
+          </h2>
+          <p class="section-lead">
+            Le bon choix dépend de votre besoin de contrôle, de votre budget et de la spécificité de votre flux. On le tranche pendant l'audit, sans jargon.
+          </p>
+        </div>
+
+        <div class="offer-grid">
+          <article class="offer-card offer-card--light">
+            <div class="offer-top">
+              <span class="tag tag--outline">No-code</span>
+              <span class="offer-note">Pour lancer vite</span>
+            </div>
+
+            <h3>Automatisation <span class="offer-h3-soft">Make.com</span></h3>
+            <p class="offer-lead">
+              Pour générer, publier et diffuser sans coder, tout en comprenant et en ajustant le système vous-même.
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Un scénario visuel, nommé, documenté et facile à faire évoluer.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>La connexion de votre blog/CMS, de Facebook et des outils utiles autour.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Vos règles de publication, de validation et de fréquence.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Une session de prise en main enregistrée pour modifier vos textes et votre rythme.</span>
+              </li>
+            </ul>
+
+            <div class="offer-bottom">
+              <p class="offer-fit">
+                <strong>Idéal pour :</strong> lancer rapidement et garder la main sur chaque règle.
+              </p>
+              <!-- Ce bouton pré-sélectionne l'approche dans le formulaire. -->
+              <a class="btn btn-dark" href="#audit" data-approach="Make.com">
+                Discuter de ma version no-code
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="offer-card offer-card--dark">
+            <div class="offer-top">
+              <span class="tag tag--outline-light">Sur-mesure</span>
+              <span class="offer-note">Pour aller loin</span>
+            </div>
+
+            <h3>Automatisation <span class="offer-h3-soft">sur-mesure</span></h3>
+            <p class="offer-lead">
+              Pour un flux spécifique, des coûts récurrents maîtrisés et une logique qui vous ressemble.
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Des scripts Python, APIs et webhooks adaptés à vos outils.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Génération de textes, gestion des visuels et programmation fine.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Gestion des erreurs et journalisation pour savoir ce qui s'est passé.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span>Code documenté et passation : vous restez propriétaire de votre système.</span>
+              </li>
+            </ul>
+
+            <div class="offer-bottom">
+              <p class="offer-fit">
+                <strong>Idéal pour :</strong> un flux spécifique, durable, avec un coût d'exploitation maîtrisé.
+              </p>
+              <a class="btn btn-primary" href="#audit" data-approach="Scripts &amp; APIs">
+                Discuter de ma version sur-mesure
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="offer-footnote">
+          Chaque projet commence par un cadrage écrit : périmètre, livrables, délais et tarif. Vous savez ce que vous achetez avant de démarrer.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. COMMENT ÇA FONCTIONNE
+         ============================================================ -->
+    <section class="section section--white" id="methode" aria-labelledby="methode-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            La méthode
+          </p>
+          <h2 id="methode-title">De votre flux actuel à un système qui tourne, en 3 étapes.</h2>
+          <p class="section-lead">
+            Pas de tunnel opaque. Vous savez où on va, ce que vous validez et ce que vous récupérez à la fin.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num" aria-hidden="true">01</div>
+            <div class="step-content">
+              <span class="step-kicker">On clarifie</span>
+              <h3>Audit de votre flux actuel</h3>
+              <p>
+                On regarde votre production d'articles, votre CMS, votre page, votre rythme et vos contraintes. On identifie ce qui peut être automatisé et ce qui doit rester manuel.
+              </p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num" aria-hidden="true">02</div>
+            <div class="step-content">
+              <span class="step-kicker">Je construis et je teste</span>
+              <h3>Conception et tests de l'automatisation</h3>
+              <p>
+                Je construis le scénario, je le teste sur de vrais contenus et je corrige jusqu'à ce que le résultat soit fiable. Vous validez la qualité.
+              </p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-num" aria-hidden="true">03</div>
+            <div class="step-content">
+              <span class="step-kicker">Vous prenez les commandes</span>
+              <h3>Livraison, prise en main et mise en production</h3>
+              <p>
+                Mise en route, vidéo de prise en main et documentation simple. Vous savez quoi surveiller, quoi modifier et qui appeler.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-cta">
+          <a class="btn btn-primary" href="#audit" data-cta-link>
+            Réserver mon audit gratuit
+            <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. FORMULAIRE DE CONTACT / RÉSERVATION D'AUDIT
+         ============================================================ -->
+    <section class="audit" id="audit" aria-labelledby="audit-title">
+      <div class="audit-grid container">
+        <div class="audit-copy">
+          <p class="eyebrow eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Audit gratuit
+          </p>
+          <h2 id="audit-title">
+            Parlons de votre flux.
+            <span class="accent-soft">Voyez ce que vous pouvez arrêter de faire à la main.</span>
+          </h2>
+          <p class="audit-lead">
+            En 20 minutes, on repère les automatisations les plus rentables pour votre blog et votre page Facebook. Vous repartez avec une idée claire de ce qui est faisable, même si vous décidez de ne pas aller plus loin.
+          </p>
+
+          <ul class="audit-list">
+            <li>
+              <span class="audit-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span>Un échange direct, avec des exemples concrets tirés de votre activité.</span>
+            </li>
+            <li>
+              <span class="audit-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span>Une priorisation : ce qui vous fera gagner du temps d'abord.</span>
+            </li>
+            <li>
+              <span class="audit-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span>Aucun engagement à la fin de l'appel. Vous décidez avec les idées claires.</span>
+            </li>
+          </ul>
+
+          <p class="audit-contact">
+            Vous préférez écrire ?
+            <a href="mailto:contact@votre-domaine.com" data-link="email"><span data-email-text>contact@votre-domaine.com</span></a>
+            ou
+            <a href="https://wa.me/212600000000" data-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+          </p>
+        </div>
+
+        <div class="form-card" id="auditCard">
+          <form id="auditForm" action="#" method="post" autocomplete="on">
+            <div class="form-head">
+              <h3>Demander mon audit gratuit</h3>
+              <p>Quatre informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.</p>
+            </div>
+
+            <div class="form-context" id="formContext" hidden>
+              Approche sélectionnée : <strong id="formContextLabel"></strong>
+            </div>
+            <input type="hidden" name="approche" id="approche" value="">
+            <input type="hidden" name="page" id="pageOrigin" value="">
+
+            <!-- Champ anti-spam invisible pour les visiteurs. Ne pas le supprimer. -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="site_web">Ne pas remplir ce champ</label>
+              <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="nom">Nom <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="nom" name="nom" placeholder="Ex. : Dupont" autocomplete="family-name" maxlength="100" required>
+              </div>
+
+              <div class="field">
+                <label for="prenom">Prénom <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="prenom" name="prenom" placeholder="Ex. : Camille" autocomplete="given-name" maxlength="100" required>
+              </div>
+
+              <div class="field field--full">
+                <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email" inputmode="email" maxlength="254" required>
+              </div>
+
+              <div class="field field--full">
+                <label for="telephone">Numéro de téléphone <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="telephone" name="telephone" placeholder="+33 6 12 34 56 78" autocomplete="tel" inputmode="tel" maxlength="40" required>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Recevoir mon audit gratuit</span>
+              <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="alert" aria-live="polite" hidden></div>
+
+            <p class="privacy">
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+              <span>
+                Vos informations restent confidentielles et servent uniquement à vous recontacter au sujet de votre demande. Aucun spam, aucune revente.
+              </span>
+            </p>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </div>
+            <h3>Merci<span id="successName"></span> !</h3>
+            <p>Votre demande est bien enregistrée. Je reviens vers vous personnellement pour convenir de l'audit.</p>
+            <p>
+              En attendant, vous pouvez aussi me joindre sur
+              <a href="https://wa.me/212600000000" data-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+            </p>
+            <button class="btn btn-quiet" type="button" id="resetFormBtn">Envoyer une autre demande</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. APPEL À L'ACTION FINAL
+         ============================================================ -->
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="final-inner container">
+        <div>
+          <p class="eyebrow eyebrow--ink">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Et si vous arrêtiez de tout faire à la main ?
+          </p>
+          <h2 id="final-title">Votre prochain article n'a pas besoin que vous soyez devant l'ordinateur.</h2>
+        </div>
+
+        <div class="final-actions">
+          <a class="btn btn-dark btn-lg" href="#audit" data-cta-link>
+            Réserver mon audit gratuit
+            <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="final-link" href="mailto:contact@votre-domaine.com" data-link="email">
+            Ou écrivez-moi : <span data-email-text>contact@votre-domaine.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       8. PIED DE PAGE
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Retour en haut de la page">
+          <span class="brand-mark" data-brand-mark aria-hidden="true">VM</span>
+          <span class="brand-name" data-brand-name>Votre Marque</span>
+        </a>
+        <p>Automatisez la publication et la diffusion. Gardez le contrôle éditorial.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Liens de contact">
+        <!-- REMPLACER ICI : les liens de contact sont centralisés dans le script. -->
+        <a href="mailto:contact@votre-domaine.com" data-link="email">Email</a>
+        <a href="https://wa.me/212600000000" data-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://calendly.com/votre-lien" data-link="calendly" target="_blank" rel="noopener noreferrer">Calendly</a>
+        <a href="https://www.linkedin.com/in/votre-profil/" data-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/votre-page" data-link="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>© <span id="year">2026</span> <span data-brand-name>Votre Marque</span>. Tous droits réservés.</p>
+      <p>Automatisation de contenu · Make.com &amp; scripts sur mesure</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       RÉGLAGES À PERSONNALISER
+       ============================================================
+       Remplacez uniquement les valeurs entre guillemets.
+       Une URL YouTube complète ou un ID de 11 caractères fonctionnent
+       pour les variables VIDEO_*.
+    */
+
+    // 1) Marque
+    var BRAND_NAME = "Votre Marque";
+
+    // 2) Vidéos YouTube
+    //    REMPLACER ICI : ID ou URL complète.
+    var VIDEO_PRINCIPALE_URL = "REMPLACER_ID_VIDEO_PRINCIPALE"; // ou https://www.youtube.com/watch?v=...
+    var VIDEO_DEMO_1 = "REMPLACER_ID_DEMO_1";                   // Démo Make.com
+    var VIDEO_DEMO_2 = "REMPLACER_ID_DEMO_2";                   // Démo Python
+    var VIDEO_DEMO_3 = "REMPLACER_ID_DEMO_3";                   // Démo Facebook
+
+    // 3) Webhook Google Sheets
+    //    REMPLACER ICI : URL du Web App Apps Script, terminée par /exec
+    var GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxXI89YhoN_ddOSuTFZcr77kSllGJh6uXE8aCQDXLDo_aq_sPPL-FatSm5O3rObMhYv/exec";
+
+    // 4) Bouton d'appel à l'action principal
+    //    "#audit" = aller au formulaire de la page.
+    //    Ou une URL externe (ex. Calendly) : elle s'ouvrira dans un nouvel onglet.
+    var CTA_LINK = "#audit";
+
+    // 5) Liens de contact
+    //    REMPLACER ICI : vos vraies coordonnées.
+    var CONTACT_EMAIL = "contact@votre-domaine.com";
+    var WHATSAPP_URL = "https://wa.me/212600000000";
+    var CALENDLY_URL = "https://calendly.com/votre-lien";
+    var LINKEDIN_URL = "https://www.linkedin.com/in/votre-profil/";
+    var FACEBOOK_URL = "https://www.facebook.com/votre-page";
+
+    /* ============================================================
+       FIN DES RÉGLAGES — vous n'avez normalement pas besoin de
+       modifier le code ci-dessous.
+       ============================================================ */
+    (function () {
+      "use strict";
+
+      var VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+
+      /* ---------- Utilitaires ---------- */
+      function nettoyerTexte(valeur) {
+        return String(valeur == null ? "" : valeur).replace(/\s+/g, " ").trim();
+      }
+
+      function initiales(marque) {
+        var mots = nettoyerTexte(marque).split(" ").filter(Boolean);
+        if (mots.length >= 2) {
+          return (mots[0].charAt(0) + mots[1].charAt(0)).toUpperCase();
+        }
+        return nettoyerTexte(marque).slice(0, 2).toUpperCase() || "VM";
+      }
+
+      /* ---------- Marque ---------- */
+      var marque = nettoyerTexte(BRAND_NAME) || "Votre Marque";
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-brand-name]"), function (element) {
+        element.textContent = marque;
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-brand-mark]"), function (element) {
+        element.textContent = initiales(marque);
+      });
+
+      document.title = marque + " — Automatisation de contenu";
+
+      var annee = document.getElementById("year");
+      if (annee) {
+        annee.textContent = String(new Date().getFullYear());
+      }
+
+      /* ---------- Liens de contact ---------- */
+      var liensContact = {
+        email: CONTACT_EMAIL ? "mailto:" + CONTACT_EMAIL : "#audit",
+        whatsapp: WHATSAPP_URL,
+        calendly: CALENDLY_URL,
+        linkedin: LINKEDIN_URL,
+        facebook: FACEBOOK_URL
+      };
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-link]"), function (element) {
+        var cle = element.getAttribute("data-link");
+        var url = liensContact[cle];
+
+        if (!url) {
+          return;
+        }
+
+        element.setAttribute("href", url);
+
+        if (/^https?:\/\//i.test(url)) {
+          element.setAttribute("target", "_blank");
+          element.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-email-text]"), function (element) {
+        element.textContent = CONTACT_EMAIL;
+      });
+
+      /* ---------- CTA principal ---------- */
+      var ctaUrl = nettoyerTexte(CTA_LINK) || "#audit";
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cta-link]"), function (element) {
+        element.setAttribute("href", ctaUrl);
+
+        if (/^https?:\/\//i.test(ctaUrl)) {
+          element.setAttribute("target", "_blank");
+          element.setAttribute("rel", "noopener noreferrer");
+        } else {
+          element.removeAttribute("target");
+          element.removeAttribute("rel");
+        }
+      });
+
+      /* ---------- YouTube ---------- */
+      function extraireIdYoutube(valeur) {
+        var source = nettoyerTexte(valeur);
+
+        if (!source) {
+          return "";
+        }
+
+        if (VIDEO_ID_PATTERN.test(source)) {
+          return source;
+        }
+
+        // Liens youtu.be / youtube.com / youtube-nocookie.com
+        try {
+          var urlTexte = source;
+          if (urlTexte.indexOf("//") === 0) {
+            urlTexte = "https:" + urlTexte;
+          }
+
+          var url = new URL(urlTexte);
+          var hote = url.hostname.replace(/^www\./i, "").toLowerCase();
+          var segments;
+          var candidat;
+
+          if (hote === "youtu.be") {
+            segments = url.pathname.split("/").filter(Boolean);
+            candidat = segments[0] || "";
+            return VIDEO_ID_PATTERN.test(candidat) ? candidat : "";
+          }
+
+          if (hote === "youtube.com" || /\.youtube\.com$/i.test(hote)) {
+            if (url.pathname === "/watch") {
+              candidat = url.searchParams.get("v") || "";
+              return VIDEO_ID_PATTERN.test(candidat) ? candidat : "";
+            }
+
+            segments = url.pathname.split("/").filter(Boolean);
+            if (segments.length > 1 && ["embed", "shorts", "live", "v"].indexOf(segments[0]) !== -1) {
+              candidat = segments[1];
+              return VIDEO_ID_PATTERN.test(candidat) ? candidat : "";
+            }
+          }
+        } catch (error) {
+          // On tente les expressions régulières ci-dessous.
+        }
+
+        // Filet de sécurité : URL collée dans un code <iframe>, ou lien partiel.
+        var correspondances = [
+          /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/i,
+          /(?:youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)\/)([A-Za-z0-9_-]{11})/i,
+          /[?&]v=([A-Za-z0-9_-]{11})/i
+        ];
+
+        for (var i = 0; i < correspondances.length; i += 1) {
+          var resultat = source.match(correspondances[i]);
+          if (resultat && VIDEO_ID_PATTERN.test(resultat[1])) {
+            return resultat[1];
+          }
+        }
+
+        return "";
+      }
+
+      /*
+        Récupère ?video=ID sur l'URL de la page.
+        Dans un iframe same-origin, on regarde aussi l'URL parente.
+        Dans Google Sites, l'iframe peut être isolée : la vidéo par défaut
+        reste alors utilisée (voir le guide).
+      */
+      function videoDepuisUrl() {
+        var recherches = [];
+        var index;
+        var valeur;
+
+        try {
+          recherches.push(window.location.search);
+        } catch (error) {
+          // Ignoré.
+        }
+
+        try {
+          if (window.parent && window.parent !== window) {
+            recherches.push(window.parent.location.search);
+          }
+        } catch (error) {
+          // Parent cross-origin : ignoré.
+        }
+
+        for (index = 0; index < recherches.length; index += 1) {
+          try {
+            valeur = new URLSearchParams(recherches[index]).get("video");
+          } catch (error) {
+            valeur = "";
+          }
+
+          if (valeur) {
+            var id = extraireIdYoutube(valeur);
+            if (id) {
+              return id;
+            }
+          }
+        }
+
+        return "";
+      }
+
+      function afficherPlaceholder(conteneur, titre, indication) {
+        conteneur.textContent = "";
+        conteneur.classList.add("is-placeholder");
+
+        var bloc = document.createElement("div");
+        bloc.className = "video-placeholder";
+
+        var pastille = document.createElement("span");
+        pastille.className = "play-dot";
+        pastille.setAttribute("aria-hidden", "true");
+        pastille.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
+
+        var titreElement = document.createElement("span");
+        titreElement.className = "placeholder-title";
+        titreElement.textContent = titre;
+
+        bloc.appendChild(pastille);
+        bloc.appendChild(titreElement);
+
+        if (indication) {
+          var indicationElement = document.createElement("span");
+          indicationElement.className = "placeholder-hint";
+          indicationElement.textContent = indication;
+          bloc.appendChild(indicationElement);
+        }
+
+        conteneur.appendChild(bloc);
+      }
+
+      function afficherVideo(conteneur, source, estPrincipale) {
+        if (!conteneur) {
+          return;
+        }
+
+        var id = extraireIdYoutube(source);
+        var titre = conteneur.getAttribute("data-video-title") || "Vidéo de démonstration";
+        var titrePlaceholder = conteneur.getAttribute("data-placeholder-title") || "Vidéo à connecter";
+        var indication = conteneur.getAttribute("data-placeholder-hint") || "";
+
+        if (!id) {
+          afficherPlaceholder(conteneur, titrePlaceholder, indication);
+          return;
+        }
+
+        conteneur.textContent = "";
+        conteneur.classList.remove("is-placeholder");
+
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
+        iframe.title = titre;
+        iframe.loading = estPrincipale ? "eager" : "lazy";
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+
+        conteneur.appendChild(iframe);
+      }
+
+      // La vidéo principale peut être remplacée par ?video=ID (ou une URL complète encodée).
+      var videoPrincipaleDemandee = videoDepuisUrl();
+      var videoPrincipaleAffichee = videoPrincipaleDemandee || VIDEO_PRINCIPALE_URL;
+
+      if (videoPrincipaleDemandee) {
+        console.info("Vidéo principale chargée depuis le paramètre ?video= : " + videoPrincipaleDemandee);
+      }
+
+      afficherVideo(document.getElementById("videoPrincipale"), videoPrincipaleAffichee, true);
+
+      var videosDemos = {
+        demo1: VIDEO_DEMO_1,
+        demo2: VIDEO_DEMO_2,
+        demo3: VIDEO_DEMO_3
+      };
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (conteneur) {
+        var cle = conteneur.getAttribute("data-video");
+        if (cle && cle !== "main") {
+          afficherVideo(conteneur, videosDemos[cle], false);
+        }
+      });
+
+      /* ---------- Formulaire → Google Sheets ---------- */
+      (function initFormulaire() {
+        var formulaire = document.getElementById("auditForm");
+        if (!formulaire) {
+          return;
+        }
+
+        var bouton = document.getElementById("submitBtn");
+        var etiquette = bouton ? bouton.querySelector(".btn-label") : null;
+        var etiquetteInitiale = etiquette ? etiquette.textContent : "";
+        var zoneStatut = document.getElementById("formStatus");
+        var panneauSucces = document.getElementById("formSuccess");
+        var nomSucces = document.getElementById("successName");
+        var boutonReset = document.getElementById("resetFormBtn");
+        var champApproche = document.getElementById("approche");
+        var champPage = formulaire.elements["page"];
+        var champPiege = formulaire.elements["site_web"];
+        var champTelephone = formulaire.elements["telephone"];
+        var contexteApproche = document.getElementById("formContext");
+        var libelleApproche = document.getElementById("formContextLabel");
+        var enCours = false;
+
+        if (champPage) {
+          var pageOrigine = (window.location.protocol === "http:" || window.location.protocol === "https:")
+            ? window.location.href
+            : (document.referrer || "Google Sites");
+          champPage.value = pageOrigine.slice(0, 500);
+        }
+
+        function definirStatut(message, type) {
+          if (!zoneStatut) {
+            return;
+          }
+
+          zoneStatut.textContent = message;
+          zoneStatut.className = "form-status " + (type || "");
+          zoneStatut.hidden = false;
+        }
+
+        function effacerStatut() {
+          if (!zoneStatut) {
+            return;
+          }
+
+          zoneStatut.textContent = "";
+          zoneStatut.className = "form-status";
+          zoneStatut.hidden = true;
+        }
+
+        function definirChargement(chargement) {
+          if (!bouton) {
+            return;
+          }
+
+          bouton.disabled = Boolean(chargement);
+          bouton.classList.toggle("is-loading", Boolean(chargement));
+          if (etiquette) {
+            etiquette.textContent = chargement ? "Envoi en cours…" : etiquetteInitiale;
+          }
+          formulaire.setAttribute("aria-busy", chargement ? "true" : "false");
+        }
+
+        function verifierTelephone() {
+          if (!champTelephone) {
+            return;
+          }
+
+          var valeur = champTelephone.value.trim();
+          if (!valeur) {
+            champTelephone.setCustomValidity("");
+            return;
+          }
+
+          var chiffres = valeur.replace(/\D/g, "");
+          var caracteresValides = /^[0-9+().\-\s]+$/.test(valeur);
+
+          if (!caracteresValides || chiffres.length < 6 || chiffres.length > 15) {
+            champTelephone.setCustomValidity("Saisissez un numéro valide (6 à 15 chiffres, avec indicatif si besoin).");
+          } else {
+            champTelephone.setCustomValidity("");
+          }
+        }
+
+        if (champTelephone) {
+          champTelephone.addEventListener("input", verifierTelephone);
+          champTelephone.addEventListener("blur", verifierTelephone);
+        }
+
+        function afficherSucces(prenom) {
+          if (nomSucces) {
+            nomSucces.textContent = prenom ? " " + prenom : "";
+          }
+
+          effacerStatut();
+          formulaire.hidden = true;
+          if (panneauSucces) {
+            panneauSucces.hidden = false;
+
+            try {
+              panneauSucces.focus({ preventScroll: true });
+            } catch (error) {
+              panneauSucces.focus();
+            }
+
+            try {
+              panneauSucces.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (error) {
+              // Pas de scroll fluide : on laisse le navigateur gérer.
+            }
+          }
+        }
+
+        if (boutonReset) {
+          boutonReset.addEventListener("click", function () {
+            formulaire.reset();
+            if (champTelephone) {
+              champTelephone.setCustomValidity("");
+            }
+            if (champApproche) {
+              champApproche.value = "";
+            }
+            if (contexteApproche) {
+              contexteApproche.hidden = true;
+            }
+            if (libelleApproche) {
+              libelleApproche.textContent = "";
+            }
+            if (panneauSucces) {
+              panneauSucces.hidden = true;
+            }
+            if (nomSucces) {
+              nomSucces.textContent = "";
+            }
+            formulaire.hidden = false;
+            definirChargement(false);
+            effacerStatut();
+
+            var premierChamp = document.getElementById("nom");
+            if (premierChamp) {
+              premierChamp.focus();
+            }
+          });
+        }
+
+        /* Pré-sélection de l'approche quand on clique sur une offre. */
+        Array.prototype.forEach.call(document.querySelectorAll("[data-approach]"), function (declencheur) {
+          declencheur.addEventListener("click", function () {
+            var valeur = declencheur.getAttribute("data-approach") || "";
+
+            if (champApproche) {
+              champApproche.value = valeur;
+            }
+
+            if (libelleApproche) {
+              libelleApproche.textContent = valeur;
+            }
+
+            if (contexteApproche && valeur) {
+              contexteApproche.hidden = false;
+            }
+          });
+        });
+
+        formulaire.addEventListener("submit", function (evenement) {
+          evenement.preventDefault();
+
+          if (enCours) {
+            return;
+          }
+
+          verifierTelephone();
+
+          if (!formulaire.checkValidity()) {
+            formulaire.reportValidity();
+            return;
+          }
+
+          // Piège à bots : si le champ caché est rempli, on n'envoie rien.
+          // On affiche l'écran de confirmation pour ne pas éveiller les soupçons.
+          if (champPiege && champPiege.value) {
+            afficherSucces("");
+            return;
+          }
+
+          var webhook = nettoyerTexte(GOOGLE_SHEET_WEBHOOK_URL);
+
+          if (!webhook || webhook.indexOf("REMPLACER") !== -1) {
+            definirStatut(
+              "Le formulaire n'est pas encore activé. Écrivez-moi directement à " + CONTACT_EMAIL + ".",
+              "is-error"
+            );
+            console.error("GOOGLE_SHEET_WEBHOOK_URL n'est pas renseignée. Voir le guide de déploiement.");
+            return;
+          }
+
+          var donnees = {
+            nom: formulaire.elements["nom"].value.trim(),
+            prenom: formulaire.elements["prenom"].value.trim(),
+            email: formulaire.elements["email"].value.trim(),
+            telephone: formulaire.elements["telephone"].value.trim(),
+            approche: formulaire.elements["approche"].value.trim(),
+            page: (window.location.protocol === "http:" || window.location.protocol === "https:")
+              ? window.location.href.slice(0, 500)
+              : (document.referrer || "Google Sites").slice(0, 500),
+            site_web: ""
+          };
+
+          enCours = true;
+          definirChargement(true);
+          effacerStatut();
+
+          var controleur = new AbortController();
+          var minuterie = window.setTimeout(function () {
+            controleur.abort();
+          }, 20000);
+
+          /*
+            Content-Type text/plain : le corps reste du JSON, mais la requête
+            évite le préflight CORS (OPTIONS) qu'Apps Script ne gère pas.
+          */
+          fetch(webhook, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(donnees),
+            signal: controleur.signal,
+            redirect: "follow"
+          })
+            .then(function (reponse) {
+              return reponse.text().then(function (texte) {
+                var resultat = null;
+
+                try {
+                  resultat = JSON.parse(texte);
+                } catch (error) {
+                  resultat = null;
+                }
+
+                if (!reponse.ok) {
+                  var erreurHttp = new Error("Le serveur a répondu avec le code " + reponse.status + ".");
+                  erreurHttp.name = "ErreurServeur";
+                  throw erreurHttp;
+                }
+
+                if (!resultat || resultat.ok !== true) {
+                  var erreurMetier = new Error(
+                    resultat && resultat.error
+                      ? resultat.error
+                      : "La demande n'a pas été confirmée par le serveur."
+                  );
+                  erreurMetier.name = "ErreurServeur";
+                  throw erreurMetier;
+                }
+
+                return resultat;
+              });
+            })
+            .then(function () {
+              afficherSucces(donnees.prenom);
+            })
+            .catch(function (erreur) {
+              console.error("Erreur lors de l'envoi du formulaire :", erreur);
+
+              if (erreur && erreur.name === "AbortError") {
+                definirStatut(
+                  "Le serveur met trop de temps à répondre. Réessayez dans un instant, ou écrivez-moi à " + CONTACT_EMAIL + ".",
+                  "is-error"
+                );
+              } else if (erreur && erreur.name === "ErreurServeur") {
+                definirStatut(
+                  erreur.message + " Vous pouvez aussi m'écrire à " + CONTACT_EMAIL + ".",
+                  "is-error"
+                );
+              } else {
+                definirStatut(
+                  "Votre demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-moi à " + CONTACT_EMAIL + ".",
+                  "is-error"
+                );
+              }
+            })
+            .finally(function () {
+              window.clearTimeout(minuterie);
+              enCours = false;
+              definirChargement(false);
+            });
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
