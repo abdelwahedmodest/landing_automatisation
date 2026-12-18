@@ -1,13 +1,40 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Landing Automatisation — Redirection</title>
   <link rel="canonical" href="landing-automatisations.html">
   <script>
+    /*
+      Point d'entrée GitHub Pages : la page complète (et son sélecteur
+      FR / EN / ES / AR) se trouve dans landing-automatisations.html.
+      On conserve les paramètres existants (dont ?lang= et ?video=) et,
+      si aucune langue n'est fournie dans l'URL, on transmet le choix
+      enregistré dans localStorage.
+    */
     (function () {
-      var cible = "landing-automatisations.html" + window.location.search + window.location.hash;
+      var langues = ["fr", "en", "es", "ar"];
+      var params = new URLSearchParams(window.location.search);
+      var langue = (params.get("lang") || "").trim().toLowerCase();
+
+      if (!langue || langues.indexOf(langue) === -1) {
+        try {
+          var stockee = window.localStorage.getItem("landing-automatisations-langue");
+          if (stockee) {
+            langue = stockee.trim().toLowerCase();
+          }
+        } catch (error) {
+          // localStorage indisponible : on redirige simplement.
+        }
+      }
+
+      if (langue && langues.indexOf(langue) !== -1) {
+        params.set("lang", langue);
+      }
+
+      var query = params.toString();
+      var cible = "landing-automatisations.html" + (query ? "?" + query : "") + window.location.hash;
       window.location.replace(cible);
     })();
   </script>

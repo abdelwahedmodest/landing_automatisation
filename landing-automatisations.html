@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +24,7 @@
       CALENDLY_URL
       LINKEDIN_URL
       FACEBOOK_URL
+      DEFAULT_LANGUAGE (fr / en / es / ar)
 
     Le guide complet est fourni avec ce fichier.
     ============================================================
@@ -482,6 +483,124 @@
       line-height: 1.2;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 1.2rem;
+      min-width: 0;
+      margin-inline-start: auto;
+    }
+
+    /* ---------- Sélecteur de langue ---------- */
+    .language-switcher {
+      position: relative;
+      z-index: 30;
+      flex: 0 0 auto;
+    }
+
+    .language-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 38px;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 750;
+      line-height: 1;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .language-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .language-toggle::marker {
+      content: "";
+    }
+
+    .language-toggle:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .language-toggle .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .language-chevron {
+      transition: transform 0.18s ease;
+    }
+
+    .language-switcher[open] .language-chevron {
+      transform: rotate(180deg);
+    }
+
+    .language-current {
+      min-width: 1.3em;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .language-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-end: 0;
+      z-index: 60;
+      min-width: 158px;
+      margin: 0;
+      padding: 0.35rem;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 18px 44px rgba(10, 20, 36, 0.2);
+    }
+
+    .language-menu li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .language-option {
+      display: block;
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 650;
+      line-height: 1.3;
+      text-align: start;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .language-option:hover {
+      background: var(--paper);
+    }
+
+    .language-option:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: -2px;
+    }
+
+    .language-option[aria-current="true"] {
+      background: var(--accent-soft);
+      font-weight: 800;
     }
 
     .nav-links {
@@ -1590,6 +1709,112 @@
     }
 
     /* ============================================================
+       9 bis. RTL & ARABE
+       ============================================================ */
+    html[dir="rtl"] .icon-arrow,
+    html[dir="rtl"] .flow-arrow {
+      transform: scaleX(-1);
+    }
+
+    html[dir="rtl"] .btn:hover .icon-arrow {
+      transform: translateX(-3px) scaleX(-1);
+    }
+
+    html[dir="rtl"] .insight {
+      border-right: 3px solid var(--accent);
+      border-left: 0;
+      border-radius: 16px 0 0 16px;
+    }
+
+    html[dir="rtl"] .skip-link {
+      right: 10px;
+      left: auto;
+    }
+
+    html[dir="rtl"] .final-cta::before {
+      right: auto;
+      left: -80px;
+    }
+
+    html[dir="rtl"] .hero::before {
+      -webkit-mask-image: radial-gradient(ellipse at 38% 30%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 38% 30%, #000 0%, transparent 72%);
+    }
+
+    html[dir="rtl"] .audit::before {
+      -webkit-mask-image: radial-gradient(ellipse at 25% 35%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at 25% 35%, #000 0%, transparent 72%);
+    }
+
+    html[dir="rtl"] .field input[type="email"],
+    html[dir="rtl"] .field input[type="url"],
+    html[dir="rtl"] .field input[type="tel"] {
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[lang="ar"] body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] .eyebrow,
+    html[lang="ar"] .tag,
+    html[lang="ar"] .btn,
+    html[lang="ar"] .brand,
+    html[lang="ar"] .demo-num,
+    html[lang="ar"] .step-kicker,
+    html[lang="ar"] .video-kicker,
+    html[lang="ar"] .offer-note,
+    html[lang="ar"] .flow-node,
+    html[lang="ar"] .placeholder-hint,
+    html[lang="ar"] .footer-links a {
+      letter-spacing: 0;
+    }
+
+    html[lang="ar"] h1 {
+      line-height: 1.2;
+    }
+
+    html[lang="ar"] h2 {
+      line-height: 1.25;
+    }
+
+    html[lang="ar"] h3 {
+      line-height: 1.45;
+    }
+
+    html[lang="ar"] .eyebrow,
+    html[lang="ar"] .tag,
+    html[lang="ar"] .demo-num,
+    html[lang="ar"] .step-kicker,
+    html[lang="ar"] .video-kicker {
+      text-transform: none;
+    }
+
+    html[lang="ar"] .tag {
+      line-height: 1.5;
+    }
+
+    html[lang="ar"] .btn {
+      line-height: 1.45;
+    }
+
+    html[lang="ar"] .hero .lead,
+    html[lang="ar"] .section-lead,
+    html[lang="ar"] .audit-lead,
+    html[lang="ar"] .offer-lead,
+    html[lang="ar"] .step p,
+    html[lang="ar"] .point-text p,
+    html[lang="ar"] .form-head p,
+    html[lang="ar"] .demo-card p,
+    html[lang="ar"] .feature-list li {
+      line-height: 1.85;
+    }
+
+    /* ============================================================
        10. RESPONSIVE
        ============================================================ */
     @media (max-width: 1020px) {
@@ -1637,7 +1862,7 @@
         gap: 1.1rem;
         align-items: start;
         padding: 0;
-        text-align: left;
+        text-align: start;
       }
 
       .step-num {
@@ -1707,11 +1932,16 @@
       }
 
       .site-header {
+        gap: 0.75rem;
         padding-top: 17px;
       }
 
+      .header-actions {
+        gap: 0.7rem;
+      }
+
       .brand-name {
-        max-width: 145px;
+        max-width: 130px;
         font-size: 0.92rem;
       }
 
@@ -1767,6 +1997,10 @@
     }
 
     @media (max-width: 520px) {
+      .nav-cta {
+        display: none;
+      }
+
       .step {
         grid-template-columns: 48px minmax(0, 1fr);
         gap: 0.9rem;
@@ -1861,6 +2095,13 @@
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
       <path d="M12 10v6M12 7.5v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </svg>
 
   <main id="contenu">
@@ -1874,18 +2115,35 @@
           <span class="brand-name" data-brand-name>Votre Marque</span>
         </a>
 
-        <!-- REMPLACER ICI (optionnel) : les liens de navigation -->
-        <nav class="nav-links" aria-label="Navigation principale">
-          <a href="#probleme">Le constat</a>
-          <a href="#demos">Démonstrations</a>
-          <a href="#offres">Offres</a>
-          <a href="#methode">Méthode</a>
-        </nav>
+        <div class="header-actions">
+          <!-- REMPLACER ICI (optionnel) : les liens de navigation -->
+          <nav class="nav-links" aria-label="Navigation principale">
+            <a href="#probleme">Le constat</a>
+            <a href="#demos">Démonstrations</a>
+            <a href="#offres">Offres</a>
+            <a href="#methode">Méthode</a>
+          </nav>
 
-        <a class="btn btn-primary btn-sm nav-cta" href="#audit" data-cta-link>
-          Audit gratuit
-          <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
-        </a>
+          <!-- Sélecteur de langue : le contenu du menu n'est pas traduit par le moteur automatique -->
+          <details class="language-switcher" id="languageSwitcher" data-i18n-skip>
+            <summary class="language-toggle" id="languageToggle" aria-label="Choisir la langue">
+              <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+              <span class="language-current" id="languageCurrent">FR</span>
+              <svg class="icon language-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </summary>
+            <ul class="language-menu" id="languageMenu">
+              <li><button type="button" class="language-option" data-lang="fr" lang="fr" dir="ltr" aria-current="true">Français</button></li>
+              <li><button type="button" class="language-option" data-lang="en" lang="en" dir="ltr">English</button></li>
+              <li><button type="button" class="language-option" data-lang="es" lang="es" dir="ltr">Español</button></li>
+              <li><button type="button" class="language-option" data-lang="ar" lang="ar" dir="rtl">العربية</button></li>
+            </ul>
+          </details>
+
+          <a class="btn btn-primary btn-sm nav-cta" href="#audit" data-cta-link>
+            Audit gratuit
+            <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
       </div>
 
       <div class="hero-grid container">
@@ -1895,7 +2153,7 @@
             Génération, publication &amp; diffusion automatiques
           </p>
 
-          <h1 id="hero-title">
+          <h1 id="hero-title" data-i18n-html="hero.title">
             Publiez vos articles et dominez Facebook, <span class="text-accent">en pilote automatique.</span>
           </h1>
 
@@ -1929,9 +2187,6 @@
               class="video-frame"
               id="videoPrincipale"
               data-video="main"
-              data-video-title="Vidéo de présentation de l'automatisation"
-              data-placeholder-title="Vidéo principale à connecter"
-              data-placeholder-hint="Renseignez VIDEO_PRINCIPALE_URL dans le script pour afficher la démonstration."
             ></div>
 
             <div class="video-meta">
@@ -1964,7 +2219,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Avant / après
           </p>
-          <h2 id="probleme-title">
+          <h2 id="probleme-title" data-i18n-html="problem.title">
             Le contenu ne s'arrête pas à «&nbsp;publier&nbsp;».
             <span class="heading-sub">La diffusion non plus.</span>
           </h2>
@@ -2041,7 +2296,7 @@
 
         <aside class="insight">
           <span class="insight-mark" aria-hidden="true">“</span>
-          <p>
+          <p data-i18n-html="problem.insight">
             Le but n'est pas de publier plus. C'est de publier <strong>régulièrement</strong>, sans que cela repose sur votre mémoire.
           </p>
         </aside>
@@ -2071,9 +2326,6 @@
               <div
                 class="video-frame video-frame--demo"
                 data-video="demo1"
-                data-video-title="Démo 1 : scénario Make.com complet"
-                data-placeholder-title="Vidéo à connecter"
-                data-placeholder-hint=""
               ></div>
             </div>
             <div class="demo-body">
@@ -2094,9 +2346,6 @@
               <div
                 class="video-frame video-frame--demo"
                 data-video="demo2"
-                data-video-title="Démo 2 : automatisation par script Python"
-                data-placeholder-title="Vidéo à connecter"
-                data-placeholder-hint=""
               ></div>
             </div>
             <div class="demo-body">
@@ -2117,9 +2366,6 @@
               <div
                 class="video-frame video-frame--demo"
                 data-video="demo3"
-                data-video-title="Démo 3 : promotion Facebook automatique"
-                data-placeholder-title="Vidéo à connecter"
-                data-placeholder-hint=""
               ></div>
             </div>
             <div class="demo-body">
@@ -2154,7 +2400,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Deux approches
           </p>
-          <h2 id="offres-title">
+          <h2 id="offres-title" data-i18n-html="offers.title">
             Choisissez la vitesse ou la liberté.
             <span class="heading-sub">Parfois les deux.</span>
           </h2>
@@ -2170,7 +2416,7 @@
               <span class="offer-note">Pour lancer vite</span>
             </div>
 
-            <h3>Automatisation <span class="offer-h3-soft">Make.com</span></h3>
+            <h3 data-i18n-html="offers.noCode.title">Automatisation <span class="offer-h3-soft">Make.com</span></h3>
             <p class="offer-lead">
               Pour générer, publier et diffuser sans coder, tout en comprenant et en ajustant le système vous-même.
             </p>
@@ -2212,7 +2458,7 @@
               <span class="offer-note">Pour aller loin</span>
             </div>
 
-            <h3>Automatisation <span class="offer-h3-soft">sur-mesure</span></h3>
+            <h3 data-i18n-html="offers.custom.title">Automatisation <span class="offer-h3-soft">sur-mesure</span></h3>
             <p class="offer-lead">
               Pour un flux spécifique, des coûts récurrents maîtrisés et une logique qui vous ressemble.
             </p>
@@ -2324,7 +2570,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Audit gratuit
           </p>
-          <h2 id="audit-title">
+          <h2 id="audit-title" data-i18n-html="audit.title">
             Parlons de votre flux.
             <span class="accent-soft">Voyez ce que vous pouvez arrêter de faire à la main.</span>
           </h2>
@@ -2356,10 +2602,10 @@
         </div>
 
         <div class="form-card" id="auditCard">
-          <form id="auditForm" action="#" method="post" autocomplete="on">
+          <form id="auditForm" action="#" method="post" autocomplete="on" novalidate>
             <div class="form-head">
               <h3>Demander mon audit gratuit</h3>
-              <p>Quatre informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.</p>
+              <p>Cinq informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.</p>
             </div>
 
             <div class="form-context" id="formContext" hidden>
@@ -2367,9 +2613,10 @@
             </div>
             <input type="hidden" name="approche" id="approche" value="">
             <input type="hidden" name="page" id="pageOrigin" value="">
+            <input type="hidden" name="langue" id="langue" value="fr">
 
             <!-- Champ anti-spam invisible pour les visiteurs. Ne pas le supprimer. -->
-            <div class="hp-field" aria-hidden="true">
+            <div class="hp-field" aria-hidden="true" data-i18n-skip>
               <label for="site_web">Ne pas remplir ce champ</label>
               <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
             </div>
@@ -2394,11 +2641,16 @@
                 <label for="telephone">Numéro de téléphone <span class="required" aria-hidden="true">*</span></label>
                 <input type="tel" id="telephone" name="telephone" placeholder="+33 6 12 34 56 78" autocomplete="tel" inputmode="tel" maxlength="40" required>
               </div>
+
+              <div class="field field--full">
+                <label for="url_blog">URL blog client <span class="required" aria-hidden="true">*</span></label>
+                <input type="url" id="url_blog" name="url_blog" placeholder="https://mon-blog.com" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="500" required>
+              </div>
             </div>
 
             <button class="btn btn-primary btn-block" type="submit" id="submitBtn">
               <span class="spinner" aria-hidden="true"></span>
-              <span class="btn-label">Recevoir mon audit gratuit</span>
+              <span class="btn-label" data-i18n="form.submit">Recevoir mon audit gratuit</span>
               <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
 
@@ -2416,7 +2668,7 @@
             <div class="success-icon" aria-hidden="true">
               <svg class="icon"><use href="#i-check"></use></svg>
             </div>
-            <h3>Merci<span id="successName"></span> !</h3>
+            <h3><span data-i18n="form.success.thanksPrefix">Merci</span><span id="successName"></span><span data-i18n="form.success.thanksSuffix"> !</span></h3>
             <p>Votre demande est bien enregistrée. Je reviens vers vous personnellement pour convenir de l'audit.</p>
             <p>
               En attendant, vous pouvez aussi me joindre sur
@@ -2519,30 +2771,1005 @@
     var LINKEDIN_URL = "https://www.linkedin.com/in/votre-profil/";
     var FACEBOOK_URL = "https://www.facebook.com/votre-page";
 
+    // 6) Langue par défaut si aucun choix n'est enregistré ni passé dans l'URL.
+    //    Valeurs possibles : "fr", "en", "es", "ar".
+    var DEFAULT_LANGUAGE = "fr";
+
     /* ============================================================
-       FIN DES RÉGLAGES — vous n'avez normalement pas besoin de
-       modifier le code ci-dessous.
-       ============================================================ */
+   TRADUCTIONS — FR / EN / ES / AR
+   I18N_SOURCE : clé = texte français tel quel dans le DOM.
+   I18N_KEYS   : clés sémantiques (titres HTML, interface, erreurs).
+   ============================================================ */
+var I18N_SOURCE = {
+  "en": {
+    "Aller au contenu": "Skip to content",
+    "Retour en haut de la page": "Back to top of page",
+    "Navigation principale": "Main navigation",
+    "Le constat": "The reality",
+    "Démonstrations": "Demos",
+    "Offres": "Offers",
+    "Méthode": "Method",
+    "Audit gratuit": "Free audit",
+    "Génération, publication & diffusion automatiques": "Automatic generation, publishing & distribution",
+    "Outils et technologies utilisés": "Tools and technologies used",
+    "APIs & webhooks": "APIs & webhooks",
+    "Réserver mon audit gratuit": "Book my free audit",
+    "Voir les démonstrations": "View the demos",
+    "Audit de 20 minutes · Gratuit · Sans engagement": "20-minute audit · Free · No commitment",
+    "De la génération de vos articles à leur diffusion sur Facebook, tout s'enchaîne. Vous gagnez du temps, publiez avec régularité et ne faites plus rien à la main. Je conçois le système qui relie votre contenu à votre audience — avec Make.com ou des scripts sur mesure — puis je vous laisse les commandes.": "From generating your articles to distributing them on Facebook, everything runs as one chain. You save time, publish consistently and stop doing anything by hand. I design the system that connects your content to your audience — with Make.com or custom scripts — and then hand you the controls.",
+    "En vidéo": "On video",
+    "Du nouvel article à la publication Facebook.": "From the new article to the Facebook post.",
+    "Exemple de flux automatisé": "Example of an automated workflow",
+    "Article publié": "Article published",
+    "Légende & visuel": "Caption & visual",
+    "Publication Facebook": "Facebook post",
+    "Avant / après": "Before / after",
+    "Un article sorti, c'est un article à décliner, à programmer, à repartager. Chaque étape manuelle ajoute une raison de ne pas le faire.": "Once an article is out, it has to be adapted, scheduled and shared again. Every manual step gives you one more reason not to do it.",
+    "Sans système": "Without a system",
+    "Votre visibilité dépend de votre temps libre.": "Your visibility depends on your free time.",
+    "Vous publiez par à-coups.": "You publish in fits and starts.",
+    "Un article sort quand vous avez le temps. Facebook attend souvent le suivant.": "An article goes out when you have time. Facebook often waits for the next one.",
+    "La promotion devient une corvée.": "Promotion becomes a chore.",
+    "Trouver une accroche, préparer le visuel, recoller le lien… à chaque fois, à la main.": "Finding a hook, preparing the visual, pasting the link again… every time, by hand.",
+    "Votre audience ne voit qu'une partie de votre travail.": "Your audience only sees part of your work.",
+    "Les meilleurs articles restent sans relais, faute de temps ou d'attention.": "Your best articles go unpromoted for lack of time or attention.",
+    "Avec votre système": "With your system",
+    "Votre visibilité tourne, même quand vous n'êtes pas devant l'écran.": "Your visibility keeps running, even when you are not at the screen.",
+    "Le rythme est tenu, sans effort.": "The rhythm is maintained, effortlessly.",
+    "Dès qu'un article est prêt, sa promotion est déclenchée automatiquement.": "As soon as an article is ready, its promotion is triggered automatically.",
+    "Chaque article a sa promotion.": "Every article gets its own promotion.",
+    "Accroche, visuel et lien sont générés et publiés selon vos règles éditoriales.": "Hook, visual and link are generated and published according to your editorial rules.",
+    "Votre contenu travaille pour vous.": "Your content works for you.",
+    "Vous consacrez votre temps à écrire et à décider, plus à répéter les mêmes clics.": "You spend your time writing and deciding, not repeating the same clicks.",
+    "Pas de promesse en l'air. Regardez le système en action.": "No empty promises. Watch the system in action.",
+    "Trois exemples de flux, de la publication blog jusqu'à sa promotion. Chaque carte s'ouvre directement dans la page.": "Three workflow examples, from publishing on your blog to promoting the post. Each card plays directly on the page.",
+    "Démo 01": "Demo 01",
+    "Démo 02": "Demo 02",
+    "Démo 03": "Demo 03",
+    "Scénario Make.com complet": "Complete Make.com scenario",
+    "Un nouvel article est détecté, la légende est préparée, le lien est vérifié, puis la publication est programmée. On regarde le scénario et ses points de contrôle.": "A new article is detected, the caption is prepared, the link is checked, then the post is scheduled. We look at the scenario and its checkpoints.",
+    "Automatisation par script Python": "Automation with a Python script",
+    "Le même flux, cette fois piloté par un script : lecture du CMS, adaptation du message, appel API et journal de la publication.": "The same workflow, this time driven by a script: reading the CMS, adapting the message, calling the API and logging the publication.",
+    "Promotion Facebook automatique": "Automated Facebook promotion",
+    "La mise en forme de la publication Facebook : accroche, visuel, lien et heure de diffusion, puis contrôle du résultat.": "Formatting the Facebook post: hook, visual, link and publishing time, then checking the result.",
+    "Ces vidéos montrent la méthode et le type de flux. Chaque automatisation est ensuite adaptée à votre CMS, votre page et vos règles éditoriales.": "These videos show the method and the type of workflow. Each automation is then tailored to your CMS, your page and your editorial rules.",
+    "Deux approches": "Two approaches",
+    "Le bon choix dépend de votre besoin de contrôle, de votre budget et de la spécificité de votre flux. On le tranche pendant l'audit, sans jargon.": "The right choice depends on how much control you want, your budget and how specific your workflow is. We decide during the audit, without jargon.",
+    "No-code": "No-code",
+    "Pour lancer vite": "To launch fast",
+    "Pour générer, publier et diffuser sans coder, tout en comprenant et en ajustant le système vous-même.": "To generate, publish and distribute without coding, while understanding and adjusting the system yourself.",
+    "Un scénario visuel, nommé, documenté et facile à faire évoluer.": "A visual scenario, named, documented and easy to evolve.",
+    "La connexion de votre blog/CMS, de Facebook et des outils utiles autour.": "Connecting your blog/CMS, Facebook and the useful tools around them.",
+    "Vos règles de publication, de validation et de fréquence.": "Your publishing, approval and frequency rules.",
+    "Une session de prise en main enregistrée pour modifier vos textes et votre rythme.": "A recorded onboarding session to change your texts and your rhythm.",
+    "Idéal pour :": "Ideal for:",
+    "lancer rapidement et garder la main sur chaque règle.": "launching quickly and staying in control of every rule.",
+    "Discuter de ma version no-code": "Discuss my no-code version",
+    "Sur-mesure": "Custom",
+    "Pour aller loin": "To go further",
+    "Pour un flux spécifique, des coûts récurrents maîtrisés et une logique qui vous ressemble.": "For a specific workflow, controlled recurring costs and logic that reflects the way you work.",
+    "Des scripts Python, APIs et webhooks adaptés à vos outils.": "Python scripts, APIs and webhooks tailored to your tools.",
+    "Génération de textes, gestion des visuels et programmation fine.": "Text generation, visual management and fine-grained scheduling.",
+    "Gestion des erreurs et journalisation pour savoir ce qui s'est passé.": "Error handling and logging so you know what happened.",
+    "Code documenté et passation : vous restez propriétaire de votre système.": "Documented code and handover: you remain the owner of your system.",
+    "un flux spécifique, durable, avec un coût d'exploitation maîtrisé.": "a specific, durable workflow with controlled operating costs.",
+    "Discuter de ma version sur-mesure": "Discuss my custom version",
+    "Chaque projet commence par un cadrage écrit : périmètre, livrables, délais et tarif. Vous savez ce que vous achetez avant de démarrer.": "Every project starts with a written scope: deliverables, timeline and price. You know what you are buying before we start.",
+    "La méthode": "The method",
+    "De votre flux actuel à un système qui tourne, en 3 étapes.": "From your current workflow to a system that runs, in 3 steps.",
+    "Pas de tunnel opaque. Vous savez où on va, ce que vous validez et ce que vous récupérez à la fin.": "No opaque funnel. You know where we are going, what you approve and what you get at the end.",
+    "On clarifie": "We clarify",
+    "Audit de votre flux actuel": "Audit of your current workflow",
+    "On regarde votre production d'articles, votre CMS, votre page, votre rythme et vos contraintes. On identifie ce qui peut être automatisé et ce qui doit rester manuel.": "We look at your article production, your CMS, your page, your rhythm and your constraints. We identify what can be automated and what should stay manual.",
+    "Je construis et je teste": "I build and test",
+    "Conception et tests de l'automatisation": "Design and testing of the automation",
+    "Je construis le scénario, je le teste sur de vrais contenus et je corrige jusqu'à ce que le résultat soit fiable. Vous validez la qualité.": "I build the scenario, test it on real content and refine it until the result is reliable. You approve the quality.",
+    "Vous prenez les commandes": "You take the controls",
+    "Livraison, prise en main et mise en production": "Delivery, onboarding and go-live",
+    "Mise en route, vidéo de prise en main et documentation simple. Vous savez quoi surveiller, quoi modifier et qui appeler.": "Go-live, onboarding video and simple documentation. You know what to monitor, what to change and who to call.",
+    "En 20 minutes, on repère les automatisations les plus rentables pour votre blog et votre page Facebook. Vous repartez avec une idée claire de ce qui est faisable, même si vous décidez de ne pas aller plus loin.": "In 20 minutes, we identify the most profitable automations for your blog and your Facebook page. You leave with a clear idea of what is feasible, even if you decide not to go further.",
+    "Un échange direct, avec des exemples concrets tirés de votre activité.": "A direct conversation, with concrete examples from your business.",
+    "Une priorisation : ce qui vous fera gagner du temps d'abord.": "Prioritisation: what will save you time first.",
+    "Aucun engagement à la fin de l'appel. Vous décidez avec les idées claires.": "No commitment at the end of the call. You decide with clear ideas.",
+    "Vous préférez écrire ?": "Prefer to write?",
+    "ou": "or",
+    "Demander mon audit gratuit": "Request my free audit",
+    "Cinq informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.": "Five details are all it takes. I will get back to you personally to arrange the audit.",
+    "Approche sélectionnée :": "Selected approach:",
+    "Nom": "Last name",
+    "Ex. : Dupont": "e.g. Smith",
+    "Prénom": "First name",
+    "Ex. : Camille": "e.g. Alex",
+    "Email": "Email",
+    "vous@exemple.com": "you@example.com",
+    "Numéro de téléphone": "Phone number",
+    "+33 6 12 34 56 78": "+44 7700 900123",
+    "URL blog client": "Client blog URL",
+    "https://mon-blog.com": "https://my-blog.com",
+    "Vos informations restent confidentielles et servent uniquement à vous recontacter au sujet de votre demande. Aucun spam, aucune revente.": "Your information remains confidential and is used only to contact you about your request. No spam, no resale.",
+    "Votre demande est bien enregistrée. Je reviens vers vous personnellement pour convenir de l'audit.": "Your request has been recorded. I will get back to you personally to arrange the audit.",
+    "En attendant, vous pouvez aussi me joindre sur": "In the meantime, you can also reach me on",
+    "Envoyer une autre demande": "Send another request",
+    "Et si vous arrêtiez de tout faire à la main ?": "What if you stopped doing everything by hand?",
+    "Votre prochain article n'a pas besoin que vous soyez devant l'ordinateur.": "Your next article does not need you to be at the computer.",
+    "Ou écrivez-moi :": "Or email me:",
+    "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "Automate publishing and distribution. Keep editorial control.",
+    "Liens de contact": "Contact links",
+    "Automatisation de contenu · Make.com & scripts sur mesure": "Content automation · Make.com & custom scripts",
+    ". Tous droits réservés.": ". All rights reserved."
+  },
+  "es": {
+    "Aller au contenu": "Ir al contenido",
+    "Retour en haut de la page": "Volver al inicio de la página",
+    "Navigation principale": "Navegación principal",
+    "Le constat": "El diagnóstico",
+    "Démonstrations": "Demostraciones",
+    "Offres": "Ofertas",
+    "Méthode": "Método",
+    "Audit gratuit": "Auditoría gratuita",
+    "Génération, publication & diffusion automatiques": "Generación, publicación y difusión automáticas",
+    "Outils et technologies utilisés": "Herramientas y tecnologías utilizadas",
+    "APIs & webhooks": "APIs y webhooks",
+    "Réserver mon audit gratuit": "Reservar mi auditoría gratuita",
+    "Voir les démonstrations": "Ver las demostraciones",
+    "Audit de 20 minutes · Gratuit · Sans engagement": "Auditoría de 20 minutos · Gratuita · Sin compromiso",
+    "De la génération de vos articles à leur diffusion sur Facebook, tout s'enchaîne. Vous gagnez du temps, publiez avec régularité et ne faites plus rien à la main. Je conçois le système qui relie votre contenu à votre audience — avec Make.com ou des scripts sur mesure — puis je vous laisse les commandes.": "Desde la generación de sus artículos hasta su difusión en Facebook, todo funciona en cadena. Gana tiempo, publica con regularidad y deja de hacerlo todo a mano. Diseño el sistema que conecta su contenido con su audiencia —con Make.com o scripts a medida— y después le dejo las riendas.",
+    "En vidéo": "En vídeo",
+    "Du nouvel article à la publication Facebook.": "Del nuevo artículo a la publicación en Facebook.",
+    "Exemple de flux automatisé": "Ejemplo de flujo automatizado",
+    "Article publié": "Artículo publicado",
+    "Légende & visuel": "Texto y visual",
+    "Publication Facebook": "Publicación en Facebook",
+    "Avant / après": "Antes / después",
+    "Un article sorti, c'est un article à décliner, à programmer, à repartager. Chaque étape manuelle ajoute une raison de ne pas le faire.": "Un artículo publicado es un artículo que hay que adaptar, programar y volver a compartir. Cada paso manual añade una razón para no hacerlo.",
+    "Sans système": "Sin sistema",
+    "Votre visibilité dépend de votre temps libre.": "Su visibilidad depende de su tiempo libre.",
+    "Vous publiez par à-coups.": "Publica de forma irregular.",
+    "Un article sort quand vous avez le temps. Facebook attend souvent le suivant.": "Un artículo sale cuando tiene tiempo. Facebook suele esperar al siguiente.",
+    "La promotion devient une corvée.": "La promoción se convierte en una tarea pesada.",
+    "Trouver une accroche, préparer le visuel, recoller le lien… à chaque fois, à la main.": "Buscar un gancho, preparar el visual, volver a pegar el enlace… cada vez, a mano.",
+    "Votre audience ne voit qu'une partie de votre travail.": "Su audiencia solo ve una parte de su trabajo.",
+    "Les meilleurs articles restent sans relais, faute de temps ou d'attention.": "Los mejores artículos se quedan sin difusión por falta de tiempo o atención.",
+    "Avec votre système": "Con su sistema",
+    "Votre visibilité tourne, même quand vous n'êtes pas devant l'écran.": "Su visibilidad sigue funcionando, incluso cuando no está frente a la pantalla.",
+    "Le rythme est tenu, sans effort.": "El ritmo se mantiene sin esfuerzo.",
+    "Dès qu'un article est prêt, sa promotion est déclenchée automatiquement.": "En cuanto un artículo está listo, su promoción se activa automáticamente.",
+    "Chaque article a sa promotion.": "Cada artículo tiene su propia promoción.",
+    "Accroche, visuel et lien sont générés et publiés selon vos règles éditoriales.": "El gancho, el visual y el enlace se generan y publican según sus reglas editoriales.",
+    "Votre contenu travaille pour vous.": "Su contenido trabaja para usted.",
+    "Vous consacrez votre temps à écrire et à décider, plus à répéter les mêmes clics.": "Dedica su tiempo a escribir y decidir, no a repetir los mismos clics.",
+    "Pas de promesse en l'air. Regardez le système en action.": "Sin promesas vacías. Vea el sistema en acción.",
+    "Trois exemples de flux, de la publication blog jusqu'à sa promotion. Chaque carte s'ouvre directement dans la page.": "Tres ejemplos de flujos, desde la publicación en el blog hasta su promoción. Cada tarjeta se reproduce directamente en la página.",
+    "Démo 01": "Demo 01",
+    "Démo 02": "Demo 02",
+    "Démo 03": "Demo 03",
+    "Scénario Make.com complet": "Escenario completo de Make.com",
+    "Un nouvel article est détecté, la légende est préparée, le lien est vérifié, puis la publication est programmée. On regarde le scénario et ses points de contrôle.": "Se detecta un nuevo artículo, se prepara el texto, se comprueba el enlace y se programa la publicación. Vemos el escenario y sus puntos de control.",
+    "Automatisation par script Python": "Automatización con script de Python",
+    "Le même flux, cette fois piloté par un script : lecture du CMS, adaptation du message, appel API et journal de la publication.": "El mismo flujo, esta vez gestionado por un script: lectura del CMS, adaptación del mensaje, llamada a la API y registro de la publicación.",
+    "Promotion Facebook automatique": "Promoción automática en Facebook",
+    "La mise en forme de la publication Facebook : accroche, visuel, lien et heure de diffusion, puis contrôle du résultat.": "La preparación de la publicación en Facebook: gancho, visual, enlace y hora de difusión, y después el control del resultado.",
+    "Ces vidéos montrent la méthode et le type de flux. Chaque automatisation est ensuite adaptée à votre CMS, votre page et vos règles éditoriales.": "Estos vídeos muestran el método y el tipo de flujo. Cada automatización se adapta después a su CMS, su página y sus reglas editoriales.",
+    "Deux approches": "Dos enfoques",
+    "Le bon choix dépend de votre besoin de contrôle, de votre budget et de la spécificité de votre flux. On le tranche pendant l'audit, sans jargon.": "La elección correcta depende de su necesidad de control, su presupuesto y la especificidad de su flujo. Lo decidimos durante la auditoría, sin jerga.",
+    "No-code": "Sin código",
+    "Pour lancer vite": "Para lanzar rápido",
+    "Pour générer, publier et diffuser sans coder, tout en comprenant et en ajustant le système vous-même.": "Para generar, publicar y difundir sin programar, entendiendo y ajustando el sistema usted mismo.",
+    "Un scénario visuel, nommé, documenté et facile à faire évoluer.": "Un escenario visual, con nombre, documentado y fácil de actualizar.",
+    "La connexion de votre blog/CMS, de Facebook et des outils utiles autour.": "La conexión de su blog/CMS, Facebook y las herramientas útiles que los rodean.",
+    "Vos règles de publication, de validation et de fréquence.": "Sus reglas de publicación, validación y frecuencia.",
+    "Une session de prise en main enregistrée pour modifier vos textes et votre rythme.": "Una sesión de iniciación grabada para modificar sus textos y su ritmo.",
+    "Idéal pour :": "Ideal para:",
+    "lancer rapidement et garder la main sur chaque règle.": "lanzar rápidamente y mantener el control de cada regla.",
+    "Discuter de ma version no-code": "Hablar de mi versión sin código",
+    "Sur-mesure": "A medida",
+    "Pour aller loin": "Para ir más lejos",
+    "Pour un flux spécifique, des coûts récurrents maîtrisés et une logique qui vous ressemble.": "Para un flujo específico, costes recurrentes controlados y una lógica que se adapta a usted.",
+    "Des scripts Python, APIs et webhooks adaptés à vos outils.": "Scripts de Python, APIs y webhooks adaptados a sus herramientas.",
+    "Génération de textes, gestion des visuels et programmation fine.": "Generación de textos, gestión de visuales y programación precisa.",
+    "Gestion des erreurs et journalisation pour savoir ce qui s'est passé.": "Gestión de errores y registro para saber qué ha ocurrido.",
+    "Code documenté et passation : vous restez propriétaire de votre système.": "Código documentado y traspaso: usted sigue siendo el propietario de su sistema.",
+    "un flux spécifique, durable, avec un coût d'exploitation maîtrisé.": "un flujo específico y duradero, con un coste de explotación controlado.",
+    "Discuter de ma version sur-mesure": "Hablar de mi versión a medida",
+    "Chaque projet commence par un cadrage écrit : périmètre, livrables, délais et tarif. Vous savez ce que vous achetez avant de démarrer.": "Cada proyecto empieza con un alcance por escrito: entregables, plazos y precio. Sabe qué compra antes de empezar.",
+    "La méthode": "El método",
+    "De votre flux actuel à un système qui tourne, en 3 étapes.": "De su flujo actual a un sistema que funciona, en 3 pasos.",
+    "Pas de tunnel opaque. Vous savez où on va, ce que vous validez et ce que vous récupérez à la fin.": "Sin proceso opaco. Sabe adónde vamos, qué valida y qué recibe al final.",
+    "On clarifie": "Aclaramos",
+    "Audit de votre flux actuel": "Auditoría de su flujo actual",
+    "On regarde votre production d'articles, votre CMS, votre page, votre rythme et vos contraintes. On identifie ce qui peut être automatisé et ce qui doit rester manuel.": "Revisamos su producción de artículos, su CMS, su página, su ritmo y sus limitaciones. Identificamos qué se puede automatizar y qué debe seguir siendo manual.",
+    "Je construis et je teste": "Construyo y pruebo",
+    "Conception et tests de l'automatisation": "Diseño y pruebas de la automatización",
+    "Je construis le scénario, je le teste sur de vrais contenus et je corrige jusqu'à ce que le résultat soit fiable. Vous validez la qualité.": "Construyo el escenario, lo pruebo con contenidos reales y lo corrijo hasta que el resultado sea fiable. Usted valida la calidad.",
+    "Vous prenez les commandes": "Usted toma el control",
+    "Livraison, prise en main et mise en production": "Entrega, iniciación y puesta en producción",
+    "Mise en route, vidéo de prise en main et documentation simple. Vous savez quoi surveiller, quoi modifier et qui appeler.": "Puesta en marcha, vídeo de iniciación y documentación sencilla. Sabe qué supervisar, qué modificar y a quién llamar.",
+    "En 20 minutes, on repère les automatisations les plus rentables pour votre blog et votre page Facebook. Vous repartez avec une idée claire de ce qui est faisable, même si vous décidez de ne pas aller plus loin.": "En 20 minutos, identificamos las automatizaciones más rentables para su blog y su página de Facebook. Se irá con una idea clara de lo que es viable, aunque decida no seguir adelante.",
+    "Un échange direct, avec des exemples concrets tirés de votre activité.": "Una conversación directa, con ejemplos concretos de su actividad.",
+    "Une priorisation : ce qui vous fera gagner du temps d'abord.": "Una priorización: lo que le ahorrará tiempo primero.",
+    "Aucun engagement à la fin de l'appel. Vous décidez avec les idées claires.": "Sin compromiso al final de la llamada. Decide con las ideas claras.",
+    "Vous préférez écrire ?": "¿Prefiere escribir?",
+    "ou": "o",
+    "Demander mon audit gratuit": "Solicitar mi auditoría gratuita",
+    "Cinq informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.": "Bastan cinco datos. Le responderé personalmente para acordar la auditoría.",
+    "Approche sélectionnée :": "Enfoque seleccionado:",
+    "Nom": "Apellido",
+    "Ex. : Dupont": "Ej.: García",
+    "Prénom": "Nombre",
+    "Ex. : Camille": "Ej.: Lucía",
+    "Email": "Correo electrónico",
+    "vous@exemple.com": "tu@ejemplo.com",
+    "Numéro de téléphone": "Número de teléfono",
+    "+33 6 12 34 56 78": "+34 6 12 34 56 78",
+    "URL blog client": "URL del blog del cliente",
+    "https://mon-blog.com": "https://mi-blog.com",
+    "Vos informations restent confidentielles et servent uniquement à vous recontacter au sujet de votre demande. Aucun spam, aucune revente.": "Su información permanece confidencial y solo se utiliza para contactarle sobre su solicitud. Sin spam, sin reventa.",
+    "Votre demande est bien enregistrée. Je reviens vers vous personnellement pour convenir de l'audit.": "Su solicitud se ha registrado correctamente. Le responderé personalmente para acordar la auditoría.",
+    "En attendant, vous pouvez aussi me joindre sur": "Mientras tanto, también puede contactarme en",
+    "Envoyer une autre demande": "Enviar otra solicitud",
+    "Et si vous arrêtiez de tout faire à la main ?": "¿Y si dejara de hacerlo todo a mano?",
+    "Votre prochain article n'a pas besoin que vous soyez devant l'ordinateur.": "Su próximo artículo no necesita que esté delante del ordenador.",
+    "Ou écrivez-moi :": "O escríbame:",
+    "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "Automatice la publicación y la difusión. Mantenga el control editorial.",
+    "Liens de contact": "Enlaces de contacto",
+    "Automatisation de contenu · Make.com & scripts sur mesure": "Automatización de contenido · Make.com y scripts a medida",
+    ". Tous droits réservés.": ". Todos los derechos reservados."
+  },
+  "ar": {
+    "Aller au contenu": "الانتقال إلى المحتوى",
+    "Retour en haut de la page": "العودة إلى أعلى الصفحة",
+    "Navigation principale": "التنقل الرئيسي",
+    "Le constat": "الواقع",
+    "Démonstrations": "العروض التوضيحية",
+    "Offres": "العروض",
+    "Méthode": "المنهجية",
+    "Audit gratuit": "تدقيق مجاني",
+    "Génération, publication & diffusion automatiques": "توليد المحتوى ونشره وتوزيعه تلقائياً",
+    "Outils et technologies utilisés": "الأدوات والتقنيات المستخدمة",
+    "APIs & webhooks": "واجهات API وخطافات الويب",
+    "Réserver mon audit gratuit": "احجزوا تدقيقكم المجاني",
+    "Voir les démonstrations": "شاهدوا العروض التوضيحية",
+    "Audit de 20 minutes · Gratuit · Sans engagement": "تدقيق مدته 20 دقيقة · مجاني · بدون التزام",
+    "De la génération de vos articles à leur diffusion sur Facebook, tout s'enchaîne. Vous gagnez du temps, publiez avec régularité et ne faites plus rien à la main. Je conçois le système qui relie votre contenu à votre audience — avec Make.com ou des scripts sur mesure — puis je vous laisse les commandes.": "من توليد مقالاتكم إلى توزيعها على فيسبوك، كل شيء يسير في سلسلة واحدة. توفّرون الوقت، وتنشرون بانتظام، وتتوقفون عن إنجاز كل شيء يدوياً. أصمّم النظام الذي يربط محتواكم بجمهوركم — عبر Make.com أو سكريبتات مخصّصة — ثم أسلّمكم زمام التحكم.",
+    "En vidéo": "بالفيديو",
+    "Du nouvel article à la publication Facebook.": "من المقال الجديد إلى النشر على فيسبوك.",
+    "Exemple de flux automatisé": "مثال على سير عمل مؤتمت",
+    "Article publié": "مقال منشور",
+    "Légende & visuel": "نصّ وصورة",
+    "Publication Facebook": "منشور فيسبوك",
+    "Avant / après": "قبل / بعد",
+    "Un article sorti, c'est un article à décliner, à programmer, à repartager. Chaque étape manuelle ajoute une raison de ne pas le faire.": "بعد نشر المقال، يبقى عليكم تكييفه وجدولته وإعادة مشاركته. وكل خطوة يدوية تمنحكم سبباً إضافياً لعدم القيام بذلك.",
+    "Sans système": "بدون نظام",
+    "Votre visibilité dépend de votre temps libre.": "ظهوركم يعتمد على وقتكم الحر.",
+    "Vous publiez par à-coups.": "تنشرون بشكل متقطع.",
+    "Un article sort quand vous avez le temps. Facebook attend souvent le suivant.": "يُنشر المقال عندما يتوفر لديكم الوقت، وغالباً ينتظر فيسبوك المقال التالي.",
+    "La promotion devient une corvée.": "يصبح الترويج عبئاً.",
+    "Trouver une accroche, préparer le visuel, recoller le lien… à chaque fois, à la main.": "إيجاد عنوان جاذب، وتجهيز الصورة، ولصق الرابط مجدداً... في كل مرة، يدوياً.",
+    "Votre audience ne voit qu'une partie de votre travail.": "لا يرى جمهوركم سوى جزء من عملكم.",
+    "Les meilleurs articles restent sans relais, faute de temps ou d'attention.": "تبقى أفضل المقالات من دون ترويج بسبب ضيق الوقت أو قلة الانتباه.",
+    "Avec votre système": "مع نظامكم",
+    "Votre visibilité tourne, même quand vous n'êtes pas devant l'écran.": "يستمر ظهوركم حتى عندما لا تكونون أمام الشاشة.",
+    "Le rythme est tenu, sans effort.": "يُحافظ على الإيقاع من دون جهد.",
+    "Dès qu'un article est prêt, sa promotion est déclenchée automatiquement.": "بمجرد أن يصبح المقال جاهزاً، يبدأ ترويجه تلقائياً.",
+    "Chaque article a sa promotion.": "لكل مقال حملته الترويجية.",
+    "Accroche, visuel et lien sont générés et publiés selon vos règles éditoriales.": "يُولَّد العنوان الجاذب والصورة والرابط ويُنشرون وفق قواعدكم التحريرية.",
+    "Votre contenu travaille pour vous.": "محتواكم يعمل لصالحكم.",
+    "Vous consacrez votre temps à écrire et à décider, plus à répéter les mêmes clics.": "تكرّسون وقتكم للكتابة واتخاذ القرار، لا لتكرار النقرات نفسها.",
+    "Pas de promesse en l'air. Regardez le système en action.": "لا وعود فارغة. شاهدوا النظام أثناء العمل.",
+    "Trois exemples de flux, de la publication blog jusqu'à sa promotion. Chaque carte s'ouvre directement dans la page.": "ثلاثة أمثلة على سير العمل، من النشر على المدونة إلى الترويج له. تُشغَّل كل بطاقة مباشرةً داخل الصفحة.",
+    "Démo 01": "عرض 01",
+    "Démo 02": "عرض 02",
+    "Démo 03": "عرض 03",
+    "Scénario Make.com complet": "سيناريو Make.com كامل",
+    "Un nouvel article est détecté, la légende est préparée, le lien est vérifié, puis la publication est programmée. On regarde le scénario et ses points de contrôle.": "يُكتشف مقال جديد، ويُجهَّز النص، ويُتحقق من الرابط، ثم يُجدول النشر. نشاهد السيناريو ونقاط التحقق فيه.",
+    "Automatisation par script Python": "أتمتة عبر سكريبت Python",
+    "Le même flux, cette fois piloté par un script : lecture du CMS, adaptation du message, appel API et journal de la publication.": "سير العمل نفسه،但这些 المرة بقيادة سكريبت: قراءة نظام إدارة المحتوى، وتكييف الرسالة، واستدعاء الواجهة البرمجية، وتسجيل عملية النشر.",
+    "Promotion Facebook automatique": "ترويج تلقائي على فيسبوك",
+    "La mise en forme de la publication Facebook : accroche, visuel, lien et heure de diffusion, puis contrôle du résultat.": "تجهيز منشور فيسبوك: العنوان الجاذب والصورة والرابط ووقت النشر، ثم التحقق من النتيجة.",
+    "Ces vidéos montrent la méthode et le type de flux. Chaque automatisation est ensuite adaptée à votre CMS, votre page et vos règles éditoriales.": "تُظهر هذه الفيديوهات المنهجية ونوع سير العمل. ثم تُكيَّف كل أتمتة مع نظام إدارة المحتوى وصفحتكم وقواعدكم التحريرية.",
+    "Deux approches": "منهجان",
+    "Le bon choix dépend de votre besoin de contrôle, de votre budget et de la spécificité de votre flux. On le tranche pendant l'audit, sans jargon.": "يتوقف الخيار الصحيح على حاجتكم إلى التحكم، وميزانيتكم، وخصوصية سير عملكم. نحسم الأمر خلال التدقيق، من دون مصطلحات معقدة.",
+    "No-code": "بدون برمجة",
+    "Pour lancer vite": "للانطلاق بسرعة",
+    "Pour générer, publier et diffuser sans coder, tout en comprenant et en ajustant le système vous-même.": "للتوليد والنشر والتوزيع من دون برمجة، مع فهم النظام وضبطه بأنفسكم.",
+    "Un scénario visuel, nommé, documenté et facile à faire évoluer.": "سيناريو مرئي، مسمّى وموثّق وسهل التطوير.",
+    "La connexion de votre blog/CMS, de Facebook et des outils utiles autour.": "ربط مدونتكم أو نظام إدارة المحتوى وفيسبوك والأدوات المفيدة المحيطة بهما.",
+    "Vos règles de publication, de validation et de fréquence.": "قواعد النشر والموافقة والتكرار الخاصة بكم.",
+    "Une session de prise en main enregistrée pour modifier vos textes et votre rythme.": "جلسة تعريفية مسجّلة لتعديل نصوصكم وإيقاعكم.",
+    "Idéal pour :": "مثالي لـ:",
+    "lancer rapidement et garder la main sur chaque règle.": "الانطلاق بسرعة والاحتفاظ بالتحكم في كل قاعدة.",
+    "Discuter de ma version no-code": "لنناقش نسختي بدون برمجة",
+    "Sur-mesure": "مخصّص",
+    "Pour aller loin": "للذهاب أبعد",
+    "Pour un flux spécifique, des coûts récurrents maîtrisés et une logique qui vous ressemble.": "لسير عمل خاص، وتكاليف متكررة مضبوطة، ومنطق يشبهكم.",
+    "Des scripts Python, APIs et webhooks adaptés à vos outils.": "سكريبتات Python وواجهات API وخطافات ويب مصمّمة لأدواتكم.",
+    "Génération de textes, gestion des visuels et programmation fine.": "توليد النصوص وإدارة الصور والجدولة الدقيقة.",
+    "Gestion des erreurs et journalisation pour savoir ce qui s'est passé.": "معالجة الأخطاء وتسجيل الأحداث لمعرفة ما جرى.",
+    "Code documenté et passation : vous restez propriétaire de votre système.": "كود موثّق وتسليم كامل: تبقون مالكين لنظامكم.",
+    "un flux spécifique, durable, avec un coût d'exploitation maîtrisé.": "سير عمل خاص ومستدام، مع تكلفة تشغيل مضبوطة.",
+    "Discuter de ma version sur-mesure": "لنناقش نسختي المخصّصة",
+    "Chaque projet commence par un cadrage écrit : périmètre, livrables, délais et tarif. Vous savez ce que vous achetez avant de démarrer.": "يبدأ كل مشروع بتحديد مكتوب للنطاق: المخرجات والمواعيد والسعر. تعرفون ما تشترونه قبل البدء.",
+    "La méthode": "المنهجية",
+    "De votre flux actuel à un système qui tourne, en 3 étapes.": "من سير عملكم الحالي إلى نظام يعمل، في ثلاث خطوات.",
+    "Pas de tunnel opaque. Vous savez où on va, ce que vous validez et ce que vous récupérez à la fin.": "من دون مسار غامض. تعرفون إلى أين نتجه، وما توافقون عليه، وما تحصلون عليه في النهاية.",
+    "On clarifie": "نوضّح",
+    "Audit de votre flux actuel": "تدقيق سير عملكم الحالي",
+    "On regarde votre production d'articles, votre CMS, votre page, votre rythme et vos contraintes. On identifie ce qui peut être automatisé et ce qui doit rester manuel.": "نطّلع على إنتاجكم للمقالات، ونظام إدارة المحتوى، وصفحتكم، وإيقاعكم، وقيودكم. ونحدد ما يمكن أتمتته وما يجب أن يبقى يدوياً.",
+    "Je construis et je teste": "أبني وأختبر",
+    "Conception et tests de l'automatisation": "تصميم الأتمتة واختبارها",
+    "Je construis le scénario, je le teste sur de vrais contenus et je corrige jusqu'à ce que le résultat soit fiable. Vous validez la qualité.": "أبني السيناريو، وأختبره على محتوى حقيقي، وأصحّحه إلى أن تصبح النتيجة موثوقة. وأنتم تعتمدون الجودة.",
+    "Vous prenez les commandes": "تتولّون القيادة",
+    "Livraison, prise en main et mise en production": "التسليم والتعريف والتشغيل الفعلي",
+    "Mise en route, vidéo de prise en main et documentation simple. Vous savez quoi surveiller, quoi modifier et qui appeler.": "التشغيل، وفيديو تعريفي، ووثائق بسيطة. تعرفون ما يجب متابعته، وما يمكن تعديله، وبمن تتصلون.",
+    "En 20 minutes, on repère les automatisations les plus rentables pour votre blog et votre page Facebook. Vous repartez avec une idée claire de ce qui est faisable, même si vous décidez de ne pas aller plus loin.": "في 20 دقيقة، نحدد الأتمتات الأكثر ربحية لمدونتكم وصفحتكم على فيسبوك. تخرجون بفكرة واضحة عمّا هو ممكن، حتى إن قررتم عدم المضي قدماً.",
+    "Un échange direct, avec des exemples concrets tirés de votre activité.": "حوار مباشر، مع أمثلة ملموسة من نشاطكم.",
+    "Une priorisation : ce qui vous fera gagner du temps d'abord.": "تحديد الأولويات: ما سيوفر وقتكم أولاً.",
+    "Aucun engagement à la fin de l'appel. Vous décidez avec les idées claires.": "من دون أي التزام في نهاية المكالمة. تقررون بفكرة واضحة.",
+    "Vous préférez écrire ?": "هل تفضّلون الكتابة؟",
+    "ou": "أو",
+    "Demander mon audit gratuit": "اطلبوا تدقيقكم المجاني",
+    "Cinq informations suffisent. Je reviens vers vous personnellement pour convenir de l'audit.": "خمس معلومات فقط. سأعود إليكم شخصياً لتحديد موعد التدقيق.",
+    "Approche sélectionnée :": "المنهج المختار:",
+    "Nom": "اسم العائلة",
+    "Ex. : Dupont": "مثال: بنعلي",
+    "Prénom": "الاسم الأول",
+    "Ex. : Camille": "مثال: يوسف",
+    "Email": "البريد الإلكتروني",
+    "vous@exemple.com": "you@example.com",
+    "Numéro de téléphone": "رقم الهاتف",
+    "+33 6 12 34 56 78": "+212 6 12 34 56 78",
+    "URL blog client": "رابط مدونة العميل",
+    "https://mon-blog.com": "https://my-blog.com",
+    "Vos informations restent confidentielles et servent uniquement à vous recontacter au sujet de votre demande. Aucun spam, aucune revente.": "تبقى معلوماتكم سرية وتُستخدم فقط للتواصل معكم بشأن طلبكم. لا رسائل مزعجة، ولا إعادة بيع.",
+    "Votre demande est bien enregistrée. Je reviens vers vous personnellement pour convenir de l'audit.": "تم تسجيل طلبكم بنجاح. سأعود إليكم شخصياً لتحديد موعد التدقيق.",
+    "En attendant, vous pouvez aussi me joindre sur": "في الأثناء، يمكنكم أيضاً التواصل معي عبر",
+    "Envoyer une autre demande": "إرسال طلب آخر",
+    "Et si vous arrêtiez de tout faire à la main ?": "ماذا لو توقفتم عن إنجاز كل شيء يدوياً؟",
+    "Votre prochain article n'a pas besoin que vous soyez devant l'ordinateur.": "مقالكم التالي لا يحتاج إلى وجودكم أمام الحاسوب.",
+    "Ou écrivez-moi :": "أو راسلوني:",
+    "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "أتمتوا النشر والتوزيع. واحتفظوا بالسيطرة التحريرية.",
+    "Liens de contact": "روابط التواصل",
+    "Automatisation de contenu · Make.com & scripts sur mesure": "أتمتة المحتوى · Make.com وسكريبتات مخصّصة",
+    ". Tous droits réservés.": ". جميع الحقوق محفوظة."
+  }
+};
+
+var I18N_KEYS = {
+  "fr": {
+    "meta.title": "Automatisation de contenu",
+    "meta.description": "Publiez vos articles et dominez Facebook en pilote automatique. Automatisation de contenu avec Make.com ou des scripts sur mesure. Audit gratuit.",
+    "a11y.langSelector": "Choisir la langue",
+    "hero.title": "Publiez vos articles et dominez Facebook, <span class='text-accent'>en pilote automatique.</span>",
+    "problem.title": "Le contenu ne s'arrête pas à «&nbsp;publier&nbsp;».<span class='heading-sub'>La diffusion non plus.</span>",
+    "problem.insight": "Le but n'est pas de publier plus. C'est de publier <strong>régulièrement</strong>, sans que cela repose sur votre mémoire.",
+    "offers.title": "Choisissez la vitesse ou la liberté.<span class='heading-sub'>Parfois les deux.</span>",
+    "offers.noCode.title": "Automatisation <span class='offer-h3-soft'>Make.com</span>",
+    "offers.custom.title": "Automatisation <span class='offer-h3-soft'>sur-mesure</span>",
+    "audit.title": "Parlons de votre flux.<span class='accent-soft'>Voyez ce que vous pouvez arrêter de faire à la main.</span>",
+    "video.main.title": "Vidéo de présentation de l'automatisation",
+    "video.demo1.title": "Démo 1 : scénario Make.com complet",
+    "video.demo2.title": "Démo 2 : automatisation par script Python",
+    "video.demo3.title": "Démo 3 : promotion Facebook automatique",
+    "video.fallbackTitle": "Vidéo de démonstration",
+    "video.main.placeholderTitle": "Vidéo principale à connecter",
+    "video.main.placeholderHint": "Renseignez VIDEO_PRINCIPALE_URL dans le script pour afficher la démonstration.",
+    "video.demo.placeholderTitle": "Vidéo à connecter",
+    "form.submit": "Recevoir mon audit gratuit",
+    "form.sending": "Envoi en cours…",
+    "form.success.thanksPrefix": "Merci",
+    "form.success.thanksSuffix": " !",
+    "form.errors.nom": "Merci d'indiquer votre nom.",
+    "form.errors.prenom": "Merci d'indiquer votre prénom.",
+    "form.errors.email": "Merci d'indiquer une adresse email valide.",
+    "form.errors.telephone": "Saisissez un numéro valide (6 à 15 chiffres, avec indicatif si besoin).",
+    "form.errors.urlRequired": "Merci d'indiquer l'URL de votre blog.",
+    "form.errors.urlInvalid": "Saisissez une URL de blog valide commençant par http:// ou https://.",
+    "form.errors.emailDomain": "Le domaine de cette adresse email ne peut pas recevoir d'emails. Vérifiez l'adresse.",
+    "form.errors.notConfigured": "Le formulaire n'est pas encore activé. Écrivez-moi directement à {email}.",
+    "form.errors.timeout": "Le serveur met trop de temps à répondre. Réessayez dans un instant, ou écrivez-moi à {email}.",
+    "form.errors.network": "Votre demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-moi à {email}.",
+    "form.errors.server": "La demande n'a pas été confirmée par le serveur. Réessayez ou écrivez-moi à {email}.",
+    "form.errors.busy": "Le serveur est très sollicité. Réessayez dans un instant, ou écrivez-moi à {email}."
+  },
+  "en": {
+    "meta.title": "Content automation",
+    "meta.description": "Publish your articles and dominate Facebook on autopilot. Content automation with Make.com or custom scripts. Free audit.",
+    "a11y.langSelector": "Choose language",
+    "hero.title": "Publish your articles and dominate Facebook, <span class='text-accent'>on autopilot.</span>",
+    "problem.title": "Content doesn't stop at “publishing”.<span class='heading-sub'>Neither does distribution.</span>",
+    "problem.insight": "The goal is not to publish more. It is to publish <strong>consistently</strong>, without relying on your memory.",
+    "offers.title": "Choose speed or freedom.<span class='heading-sub'>Sometimes both.</span>",
+    "offers.noCode.title": "Make.com <span class='offer-h3-soft'>automation</span>",
+    "offers.custom.title": "Custom <span class='offer-h3-soft'>automation</span>",
+    "audit.title": "Let's talk about your workflow.<span class='accent-soft'>See what you can stop doing by hand.</span>",
+    "video.main.title": "Automation overview video",
+    "video.demo1.title": "Demo 1: complete Make.com scenario",
+    "video.demo2.title": "Demo 2: automation with a Python script",
+    "video.demo3.title": "Demo 3: automated Facebook promotion",
+    "video.fallbackTitle": "Demo video",
+    "video.main.placeholderTitle": "Main video to connect",
+    "video.main.placeholderHint": "Set VIDEO_PRINCIPALE_URL in the script to display the demo.",
+    "video.demo.placeholderTitle": "Video to connect",
+    "form.submit": "Get my free audit",
+    "form.sending": "Sending…",
+    "form.success.thanksPrefix": "Thank you",
+    "form.success.thanksSuffix": "!",
+    "form.errors.nom": "Please enter your last name.",
+    "form.errors.prenom": "Please enter your first name.",
+    "form.errors.email": "Please enter a valid email address.",
+    "form.errors.telephone": "Enter a valid phone number (6 to 15 digits, with country code if needed).",
+    "form.errors.urlRequired": "Please enter your blog URL.",
+    "form.errors.urlInvalid": "Enter a valid blog URL starting with http:// or https://.",
+    "form.errors.emailDomain": "The domain of this email address cannot receive emails. Please check the address.",
+    "form.errors.notConfigured": "The form is not active yet. Please email me directly at {email}.",
+    "form.errors.timeout": "The server is taking too long to respond. Please try again shortly, or email me at {email}.",
+    "form.errors.network": "Your request could not be sent. Check your connection and try again, or email me at {email}.",
+    "form.errors.server": "The request was not confirmed by the server. Please try again or email me at {email}.",
+    "form.errors.busy": "The server is very busy. Please try again shortly, or email me at {email}."
+  },
+  "es": {
+    "meta.title": "Automatización de contenido",
+    "meta.description": "Publique sus artículos y domine Facebook en piloto automático. Automatización de contenido con Make.com o scripts a medida. Auditoría gratuita.",
+    "a11y.langSelector": "Elegir idioma",
+    "hero.title": "Publica tus artículos y domina Facebook, <span class='text-accent'>en piloto automático.</span>",
+    "problem.title": "El contenido no termina al «&nbsp;publicar&nbsp;».<span class='heading-sub'>La difusión tampoco.</span>",
+    "problem.insight": "La meta no es publicar más. Es publicar <strong>con regularidad</strong>, sin que dependa de su memoria.",
+    "offers.title": "Elige velocidad o libertad.<span class='heading-sub'>A veces, las dos.</span>",
+    "offers.noCode.title": "Automatización con <span class='offer-h3-soft'>Make.com</span>",
+    "offers.custom.title": "Automatización <span class='offer-h3-soft'>a medida</span>",
+    "audit.title": "Hablemos de su flujo de trabajo.<span class='accent-soft'>Vea lo que puede dejar de hacer a mano.</span>",
+    "video.main.title": "Vídeo de presentación de la automatización",
+    "video.demo1.title": "Demo 1: escenario completo de Make.com",
+    "video.demo2.title": "Demo 2: automatización con script de Python",
+    "video.demo3.title": "Demo 3: promoción automática en Facebook",
+    "video.fallbackTitle": "Vídeo de demostración",
+    "video.main.placeholderTitle": "Vídeo principal por conectar",
+    "video.main.placeholderHint": "Introduzca VIDEO_PRINCIPALE_URL en el script para mostrar la demostración.",
+    "video.demo.placeholderTitle": "Vídeo por conectar",
+    "form.submit": "Recibir mi auditoría gratuita",
+    "form.sending": "Enviando…",
+    "form.success.thanksPrefix": "¡Gracias",
+    "form.success.thanksSuffix": "!",
+    "form.errors.nom": "Indique su apellido.",
+    "form.errors.prenom": "Indique su nombre.",
+    "form.errors.email": "Indique una dirección de correo electrónico válida.",
+    "form.errors.telephone": "Introduzca un número válido (de 6 a 15 dígitos, con prefijo si es necesario).",
+    "form.errors.urlRequired": "Indique la URL de su blog.",
+    "form.errors.urlInvalid": "Introduzca una URL de blog válida que empiece por http:// o https://.",
+    "form.errors.emailDomain": "El dominio de esta dirección de correo no puede recibir correos. Compruebe la dirección.",
+    "form.errors.notConfigured": "El formulario aún no está activado. Escríbame directamente a {email}.",
+    "form.errors.timeout": "El servidor tarda demasiado en responder. Vuelva a intentarlo en un momento o escríbame a {email}.",
+    "form.errors.network": "No se pudo enviar su solicitud. Compruebe su conexión e inténtelo de nuevo o escríbame a {email}.",
+    "form.errors.server": "El servidor no confirmó la solicitud. Vuelva a intentarlo o escríbame a {email}.",
+    "form.errors.busy": "El servidor está muy ocupado. Vuelva a intentarlo en un momento o escríbame a {email}."
+  },
+  "ar": {
+    "meta.title": "أتمتة المحتوى",
+    "meta.description": "انشروا مقالاتكم وتصدّروا على فيسبوك تلقائياً. أتمتة المحتوى باستخدام Make.com أو سكريبتات مخصّصة. تدقيق مجاني.",
+    "a11y.langSelector": "اختر اللغة",
+    "hero.title": "انشر مقالاتك وتصدّر على فيسبوك، <span class='text-accent'>بشكل تلقائي بالكامل.</span>",
+    "problem.title": "المحتوى لا يتوقف عند «النشر».<span class='heading-sub'>ولا يتوقف الأمر عند التوزيع.</span>",
+    "problem.insight": "الهدف ليس النشر أكثر، بل النشر <strong>بانتظام</strong> من دون أن يعتمد ذلك على ذاكرتكم.",
+    "offers.title": "اختر السرعة أو الحرية.<span class='heading-sub'>وأحياناً كلاهما.</span>",
+    "offers.noCode.title": "أتمتة <span class='offer-h3-soft'>Make.com</span>",
+    "offers.custom.title": "أتمتة <span class='offer-h3-soft'>مخصّصة</span>",
+    "audit.title": "لنتحدث عن سير عملكم.<span class='accent-soft'>اكتشفوا ما يمكنكم التوقف عن إنجازه يدوياً.</span>",
+    "video.main.title": "فيديو تقديمي عن الأتمتة",
+    "video.demo1.title": "العرض 1: سيناريو Make.com كامل",
+    "video.demo2.title": "العرض 2: أتمتة عبر سكريبت Python",
+    "video.demo3.title": "العرض 3: ترويج تلقائي على فيسبوك",
+    "video.fallbackTitle": "فيديو توضيحي",
+    "video.main.placeholderTitle": "الفيديو الرئيسي بانتظار الربط",
+    "video.main.placeholderHint": "عيّنوا VIDEO_PRINCIPALE_URL في السكريبت لعرض العرض التوضيحي.",
+    "video.demo.placeholderTitle": "فيديو بانتظار الربط",
+    "form.submit": "استلموا تدقيقكم المجاني",
+    "form.sending": "جارٍ الإرسال…",
+    "form.success.thanksPrefix": "شكراً",
+    "form.success.thanksSuffix": "!",
+    "form.errors.nom": "يرجى إدخال اسم العائلة.",
+    "form.errors.prenom": "يرجى إدخال الاسم الأول.",
+    "form.errors.email": "يرجى إدخال بريد إلكتروني صالح.",
+    "form.errors.telephone": "أدخلوا رقم هاتف صالحاً (من 6 إلى 15 رقماً، مع رمز الدولة عند الحاجة).",
+    "form.errors.urlRequired": "يرجى إدخال رابط مدونتكم.",
+    "form.errors.urlInvalid": "أدخلوا رابط مدونة صالحاً يبدأ بـ http:// أو https://.",
+    "form.errors.emailDomain": "نطاق هذا البريد الإلكتروني لا يمكنه استقبال الرسائل. يرجى التحقق من العنوان.",
+    "form.errors.notConfigured": "النموذج غير مفعّل بعد. راسلوني مباشرةً على {email}.",
+    "form.errors.timeout": "يستغرق الخادم وقتاً طويلاً للرد. حاولوا مجدداً بعد قليل أو راسلوني على {email}.",
+    "form.errors.network": "تعذّر إرسال طلبكم. تحققوا من اتصالكم وحاولوا مجدداً أو راسلوني على {email}.",
+    "form.errors.server": "لم يؤكّد الخادم الطلب. حاولوا مجدداً أو راسلوني على {email}.",
+    "form.errors.busy": "الخادم مشغول جداً. حاولوا مجدداً بعد قليل أو راسلوني على {email}."
+  }
+};
+
+
     (function () {
       "use strict";
 
+      var LANGUES_SUPPORTEES = ["fr", "en", "es", "ar"];
+      var CLE_STOCKAGE_LANGUE = "landing-automatisations-langue";
       var VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+      var EMAIL_LOCAL_PATTERN = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
+      var EMAIL_DOMAIN_LABEL_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+      var EMAIL_TLD_PATTERN = /^(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
+      var SELECTEUR_IGNORE = "script, style, noscript, svg, [data-i18n], [data-i18n-html], [data-i18n-skip]";
+
+      var VIDEO_TITRES = {
+        main: "video.main.title",
+        demo1: "video.demo1.title",
+        demo2: "video.demo2.title",
+        demo3: "video.demo3.title"
+      };
+
+      var VIDEO_PLACEHOLDERS = {
+        main: {
+          titre: "video.main.placeholderTitle",
+          indication: "video.main.placeholderHint"
+        },
+        demo1: {
+          titre: "video.demo.placeholderTitle",
+          indication: ""
+        },
+        demo2: {
+          titre: "video.demo.placeholderTitle",
+          indication: ""
+        },
+        demo3: {
+          titre: "video.demo.placeholderTitle",
+          indication: ""
+        }
+      };
+
+      var CLES_ERREUR_SERVEUR = {
+        MISSING_NOM: "form.errors.nom",
+        MISSING_PRENOM: "form.errors.prenom",
+        INVALID_EMAIL: "form.errors.email",
+        EMAIL_DOMAIN: "form.errors.emailDomain",
+        INVALID_PHONE: "form.errors.telephone",
+        MISSING_URL_BLOG: "form.errors.urlRequired",
+        INVALID_URL_BLOG: "form.errors.urlInvalid",
+        BUSY: "form.errors.busy",
+        INTERNAL: "form.errors.server"
+      };
+
+      var clesSources = {};
+      var enregistrementsTexte = [];
+      var enregistrementsAttribut = [];
+      var langueCourante = "fr";
+      var marque = "";
+      var controleurFormulaire = null;
 
       /* ---------- Utilitaires ---------- */
       function nettoyerTexte(valeur) {
         return String(valeur == null ? "" : valeur).replace(/\s+/g, " ").trim();
       }
 
-      function initiales(marque) {
-        var mots = nettoyerTexte(marque).split(" ").filter(Boolean);
+      function initiales(nom) {
+        var mots = nettoyerTexte(nom).split(" ").filter(Boolean);
         if (mots.length >= 2) {
           return (mots[0].charAt(0) + mots[1].charAt(0)).toUpperCase();
         }
-        return nettoyerTexte(marque).slice(0, 2).toUpperCase() || "VM";
+        return nettoyerTexte(nom).slice(0, 2).toUpperCase() || "VM";
+      }
+
+      function normaliserCle(texte) {
+        return String(texte == null ? "" : texte).replace(/\s+/g, " ").trim();
+      }
+
+      function estLangueSupportee(langue) {
+        return LANGUES_SUPPORTEES.indexOf(String(langue || "").toLowerCase()) !== -1;
+      }
+
+      function normaliserLangue(langue) {
+        var valeur = String(langue == null ? "" : langue).trim().toLowerCase();
+        return estLangueSupportee(valeur) ? valeur : "";
+      }
+
+      function estEmailValide(email) {
+        if (!email || email.length > 254) {
+          return false;
+        }
+
+        var arobase = email.lastIndexOf("@");
+        if (arobase <= 0 || arobase === email.length - 1 || email.indexOf("@") !== arobase) {
+          return false;
+        }
+
+        var local = email.slice(0, arobase);
+        var domaine = email.slice(arobase + 1);
+
+        if (local.length > 64 || domaine.length > 253) {
+          return false;
+        }
+
+        if (local.charAt(0) === "." || local.charAt(local.length - 1) === "." || local.indexOf("..") !== -1) {
+          return false;
+        }
+
+        if (!EMAIL_LOCAL_PATTERN.test(local)) {
+          return false;
+        }
+
+        var etiquettes = domaine.split(".");
+        if (etiquettes.length < 2) {
+          return false;
+        }
+
+        for (var i = 0; i < etiquettes.length; i += 1) {
+          if (!EMAIL_DOMAIN_LABEL_PATTERN.test(etiquettes[i])) {
+            return false;
+          }
+        }
+
+        return EMAIL_TLD_PATTERN.test(etiquettes[etiquettes.length - 1]);
+      }
+
+      function normaliserUrlBlog(valeur) {
+        var brut = String(valeur == null ? "" : valeur).trim();
+        if (!brut) {
+          return "";
+        }
+
+        var candidat = brut;
+        if (candidat.indexOf("//") === 0) {
+          candidat = "https:" + candidat;
+        } else if (!/^[a-z][a-z0-9+.-]*:/i.test(candidat)) {
+          candidat = "https://" + candidat;
+        }
+
+        try {
+          var url = new URL(candidat);
+          if (url.protocol !== "http:" && url.protocol !== "https:") {
+            return "";
+          }
+          if (!url.hostname || url.username || url.password) {
+            return "";
+          }
+          return url.href;
+        } catch (error) {
+          return "";
+        }
+      }
+
+      /* ---------- Langue & traductions ---------- */
+      function lireRecherchesUrl() {
+        var recherches = [];
+        try {
+          recherches.push(window.location.search);
+        } catch (error) {
+          // Ignoré.
+        }
+        try {
+          if (window.parent && window.parent !== window) {
+            recherches.push(window.parent.location.search);
+          }
+        } catch (error) {
+          // Parent cross-origin : ignoré.
+        }
+        return recherches;
+      }
+
+      function lireParametreUrl(nom) {
+        var recherches = lireRecherchesUrl();
+        for (var i = 0; i < recherches.length; i += 1) {
+          try {
+            var valeur = new URLSearchParams(recherches[i]).get(nom);
+            if (valeur != null && valeur !== "") {
+              return valeur;
+            }
+          } catch (error) {
+            // Paramètres illisibles : ignoré.
+          }
+        }
+        return "";
+      }
+
+      function determinerLangueInitiale() {
+        var depuisUrl = normaliserLangue(lireParametreUrl("lang"));
+        if (depuisUrl) {
+          return depuisUrl;
+        }
+
+        var stockee = "";
+        try {
+          stockee = normaliserLangue(window.localStorage.getItem(CLE_STOCKAGE_LANGUE));
+        } catch (error) {
+          // localStorage indisponible : ignoré.
+        }
+        if (stockee) {
+          return stockee;
+        }
+
+        return normaliserLangue(DEFAULT_LANGUAGE) || "fr";
+      }
+
+      function t(cle, variables) {
+        var dictionnaire = I18N_KEYS[langueCourante] || I18N_KEYS.fr;
+        var valeur = Object.prototype.hasOwnProperty.call(dictionnaire, cle)
+          ? dictionnaire[cle]
+          : (Object.prototype.hasOwnProperty.call(I18N_KEYS.fr, cle) ? I18N_KEYS.fr[cle] : cle);
+
+        if (variables) {
+          Object.keys(variables).forEach(function (nom) {
+            valeur = valeur.split("{" + nom + "}").join(String(variables[nom]));
+          });
+        }
+
+        return valeur;
+      }
+
+      function memoriserLangue(langue) {
+        try {
+          window.localStorage.setItem(CLE_STOCKAGE_LANGUE, langue);
+        } catch (error) {
+          // localStorage indisponible : ignoré.
+        }
+      }
+
+      function mettreAJourUrlLangue(langue) {
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set("lang", langue);
+          window.history.replaceState(null, "", url.toString());
+        } catch (error) {
+          // Historique non modifiable : ignoré.
+        }
+      }
+
+      function construireIndexSources() {
+        ["en", "es", "ar"].forEach(function (langue) {
+          var dictionnaire = I18N_SOURCE[langue] || {};
+          Object.keys(dictionnaire).forEach(function (cle) {
+            clesSources[cle] = true;
+          });
+        });
+      }
+
+      function estIgnore(element) {
+        if (!element) {
+          return true;
+        }
+
+        if (typeof element.closest === "function") {
+          return Boolean(element.closest(SELECTEUR_IGNORE));
+        }
+
+        var courant = element;
+        while (courant) {
+          if (courant.nodeType === 1 && courant.matches && courant.matches(SELECTEUR_IGNORE)) {
+            return true;
+          }
+          courant = courant.parentElement;
+        }
+
+        return false;
+      }
+
+      function initialiserTraductionsStatiques() {
+        construireIndexSources();
+
+        if (!document.body) {
+          return;
+        }
+
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        var noeud;
+
+        while ((noeud = walker.nextNode())) {
+          var parent = noeud.parentElement;
+          if (!parent || estIgnore(parent)) {
+            continue;
+          }
+
+          var brut = noeud.nodeValue || "";
+          var debut = 0;
+          var fin = brut.length;
+
+          while (debut < fin && /\s/.test(brut.charAt(debut))) {
+            debut += 1;
+          }
+          while (fin > debut && /\s/.test(brut.charAt(fin - 1))) {
+            fin -= 1;
+          }
+
+          if (fin <= debut) {
+            continue;
+          }
+
+          var cle = normaliserCle(brut.slice(debut, fin));
+          if (!Object.prototype.hasOwnProperty.call(clesSources, cle)) {
+            continue;
+          }
+
+          enregistrementsTexte.push({
+            noeud: noeud,
+            cle: cle,
+            original: brut,
+            prefixe: brut.slice(0, debut),
+            suffixe: brut.slice(fin)
+          });
+        }
+
+        var elements = document.querySelectorAll("[placeholder], [aria-label], [title]");
+        Array.prototype.forEach.call(elements, function (element) {
+          if (estIgnore(element)) {
+            return;
+          }
+
+          ["placeholder", "aria-label", "title"].forEach(function (attribut) {
+            var valeur = element.getAttribute(attribut);
+            if (valeur == null) {
+              return;
+            }
+
+            var cle = normaliserCle(valeur);
+            if (cle && Object.prototype.hasOwnProperty.call(clesSources, cle)) {
+              enregistrementsAttribut.push({
+                element: element,
+                attribut: attribut,
+                cle: cle,
+                original: valeur
+              });
+            }
+          });
+        });
+      }
+
+      function appliquerTraductionsStatiques(langue) {
+        var dictionnaire = langue === "fr" ? null : (I18N_SOURCE[langue] || {});
+
+        enregistrementsTexte.forEach(function (enregistrement) {
+          if (langue === "fr") {
+            enregistrement.noeud.nodeValue = enregistrement.original;
+            return;
+          }
+
+          var traduit = dictionnaire && Object.prototype.hasOwnProperty.call(dictionnaire, enregistrement.cle)
+            ? dictionnaire[enregistrement.cle]
+            : null;
+
+          if (traduit == null) {
+            enregistrement.noeud.nodeValue = enregistrement.original;
+            return;
+          }
+
+          enregistrement.noeud.nodeValue = enregistrement.prefixe + traduit + enregistrement.suffixe;
+        });
+
+        enregistrementsAttribut.forEach(function (enregistrement) {
+          if (langue === "fr") {
+            enregistrement.element.setAttribute(enregistrement.attribut, enregistrement.original);
+            return;
+          }
+
+          var traduit = dictionnaire && Object.prototype.hasOwnProperty.call(dictionnaire, enregistrement.cle)
+            ? dictionnaire[enregistrement.cle]
+            : null;
+
+          enregistrement.element.setAttribute(enregistrement.attribut, traduit != null ? traduit : enregistrement.original);
+        });
+      }
+
+      function appliquerTraductionsSemantiques(langue) {
+        var dictionnaire = I18N_KEYS[langue] || I18N_KEYS.fr;
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (element) {
+          var cle = element.getAttribute("data-i18n-html");
+          if (dictionnaire[cle] != null) {
+            element.innerHTML = dictionnaire[cle];
+          }
+        });
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (element) {
+          var cle = element.getAttribute("data-i18n");
+          if (dictionnaire[cle] != null) {
+            element.textContent = dictionnaire[cle];
+          }
+        });
+      }
+
+      function mettreAJourSelecteurLangue(langue) {
+        var code = document.getElementById("languageCurrent");
+        var bouton = document.getElementById("languageToggle");
+
+        if (code) {
+          code.textContent = langue.toUpperCase();
+        }
+
+        if (bouton) {
+          bouton.setAttribute("aria-label", t("a11y.langSelector") + " : " + langue.toUpperCase());
+        }
+
+        Array.prototype.forEach.call(document.querySelectorAll(".language-option"), function (option) {
+          if (option.getAttribute("data-lang") === langue) {
+            option.setAttribute("aria-current", "true");
+          } else {
+            option.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function appliquerLangue(langue, options) {
+        options = options || {};
+        var code = normaliserLangue(langue) || "fr";
+        langueCourante = code;
+
+        document.documentElement.lang = code;
+        document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+
+        appliquerTraductionsStatiques(code);
+        appliquerTraductionsSemantiques(code);
+
+        var metaDescription = document.querySelector('meta[name="description"]');
+        if (metaDescription) {
+          metaDescription.setAttribute("content", t("meta.description"));
+        }
+
+        document.title = marque + " — " + t("meta.title");
+
+        mettreAJourSelecteurLangue(code);
+
+        var champLangue = document.getElementById("langue");
+        if (champLangue) {
+          champLangue.value = code;
+        }
+
+        rafraichirVideos();
+
+        if (controleurFormulaire) {
+          controleurFormulaire.rafraichirLangue();
+        }
+
+        if (options.persist !== false) {
+          memoriserLangue(code);
+        }
+
+        if (options.updateUrl) {
+          mettreAJourUrlLangue(code);
+        }
+      }
+
+      function initialiserSelecteurLangue() {
+        var selecteur = document.getElementById("languageSwitcher");
+        var bouton = document.getElementById("languageToggle");
+        var options = document.querySelectorAll(".language-option");
+
+        Array.prototype.forEach.call(options, function (option) {
+          option.addEventListener("click", function () {
+            var code = normaliserLangue(option.getAttribute("data-lang"));
+            if (code) {
+              appliquerLangue(code, { persist: true, updateUrl: true });
+            }
+            if (selecteur) {
+              selecteur.open = false;
+            }
+            if (bouton) {
+              bouton.focus();
+            }
+          });
+        });
+
+        if (!selecteur) {
+          return;
+        }
+
+        document.addEventListener("click", function (evenement) {
+          if (selecteur.open && !selecteur.contains(evenement.target)) {
+            selecteur.open = false;
+          }
+        });
+
+        selecteur.addEventListener("keydown", function (evenement) {
+          if (evenement.key === "Escape" && selecteur.open) {
+            selecteur.open = false;
+            if (bouton) {
+              bouton.focus();
+            }
+          }
+        });
       }
 
       /* ---------- Marque ---------- */
-      var marque = nettoyerTexte(BRAND_NAME) || "Votre Marque";
+      marque = nettoyerTexte(BRAND_NAME) || "Votre Marque";
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-brand-name]"), function (element) {
         element.textContent = marque;
@@ -2551,8 +3778,6 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-brand-mark]"), function (element) {
         element.textContent = initiales(marque);
       });
-
-      document.title = marque + " — Automatisation de contenu";
 
       var annee = document.getElementById("year");
       if (annee) {
@@ -2615,7 +3840,6 @@
           return source;
         }
 
-        // Liens youtu.be / youtube.com / youtube-nocookie.com
         try {
           var urlTexte = source;
           if (urlTexte.indexOf("//") === 0) {
@@ -2649,7 +3873,6 @@
           // On tente les expressions régulières ci-dessous.
         }
 
-        // Filet de sécurité : URL collée dans un code <iframe>, ou lien partiel.
         var correspondances = [
           /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/i,
           /(?:youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)\/)([A-Za-z0-9_-]{11})/i,
@@ -2666,50 +3889,16 @@
         return "";
       }
 
-      /*
-        Récupère ?video=ID sur l'URL de la page.
-        Dans un iframe same-origin, on regarde aussi l'URL parente.
-        Dans Google Sites, l'iframe peut être isolée : la vidéo par défaut
-        reste alors utilisée (voir le guide).
-      */
       function videoDepuisUrl() {
-        var recherches = [];
-        var index;
-        var valeur;
-
-        try {
-          recherches.push(window.location.search);
-        } catch (error) {
-          // Ignoré.
-        }
-
-        try {
-          if (window.parent && window.parent !== window) {
-            recherches.push(window.parent.location.search);
-          }
-        } catch (error) {
-          // Parent cross-origin : ignoré.
-        }
-
-        for (index = 0; index < recherches.length; index += 1) {
-          try {
-            valeur = new URLSearchParams(recherches[index]).get("video");
-          } catch (error) {
-            valeur = "";
-          }
-
-          if (valeur) {
-            var id = extraireIdYoutube(valeur);
-            if (id) {
-              return id;
-            }
-          }
-        }
-
-        return "";
+        var valeur = lireParametreUrl("video");
+        return valeur ? extraireIdYoutube(valeur) : "";
       }
 
-      function afficherPlaceholder(conteneur, titre, indication) {
+      function afficherPlaceholder(conteneur, cleVideo) {
+        var modele = VIDEO_PLACEHOLDERS[cleVideo] || VIDEO_PLACEHOLDERS.main;
+        var titre = t(modele.titre);
+        var indication = modele.indication ? t(modele.indication) : "";
+
         conteneur.textContent = "";
         conteneur.classList.add("is-placeholder");
 
@@ -2738,18 +3927,16 @@
         conteneur.appendChild(bloc);
       }
 
-      function afficherVideo(conteneur, source, estPrincipale) {
+      function afficherVideo(conteneur, source) {
         if (!conteneur) {
           return;
         }
 
+        var cleVideo = conteneur.getAttribute("data-video") || "main";
         var id = extraireIdYoutube(source);
-        var titre = conteneur.getAttribute("data-video-title") || "Vidéo de démonstration";
-        var titrePlaceholder = conteneur.getAttribute("data-placeholder-title") || "Vidéo à connecter";
-        var indication = conteneur.getAttribute("data-placeholder-hint") || "";
 
         if (!id) {
-          afficherPlaceholder(conteneur, titrePlaceholder, indication);
+          afficherPlaceholder(conteneur, cleVideo);
           return;
         }
 
@@ -2758,8 +3945,8 @@
 
         var iframe = document.createElement("iframe");
         iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
-        iframe.title = titre;
-        iframe.loading = estPrincipale ? "eager" : "lazy";
+        iframe.title = t(VIDEO_TITRES[cleVideo] || "video.fallbackTitle");
+        iframe.loading = cleVideo === "main" ? "eager" : "lazy";
         iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
         iframe.setAttribute("allowfullscreen", "");
         iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -2767,50 +3954,182 @@
         conteneur.appendChild(iframe);
       }
 
-      // La vidéo principale peut être remplacée par ?video=ID (ou une URL complète encodée).
-      var videoPrincipaleDemandee = videoDepuisUrl();
-      var videoPrincipaleAffichee = videoPrincipaleDemandee || VIDEO_PRINCIPALE_URL;
+      function rafraichirVideos() {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (conteneur) {
+          var cleVideo = conteneur.getAttribute("data-video") || "main";
+          var iframe = conteneur.querySelector("iframe");
 
-      if (videoPrincipaleDemandee) {
-        console.info("Vidéo principale chargée depuis le paramètre ?video= : " + videoPrincipaleDemandee);
+          if (iframe) {
+            iframe.title = t(VIDEO_TITRES[cleVideo] || "video.fallbackTitle");
+            return;
+          }
+
+          var modele = VIDEO_PLACEHOLDERS[cleVideo] || VIDEO_PLACEHOLDERS.main;
+          var titre = conteneur.querySelector(".placeholder-title");
+          var indication = conteneur.querySelector(".placeholder-hint");
+
+          if (titre) {
+            titre.textContent = t(modele.titre);
+          }
+
+          if (indication) {
+            if (modele.indication) {
+              indication.textContent = t(modele.indication);
+              indication.hidden = false;
+            } else {
+              indication.textContent = "";
+              indication.hidden = true;
+            }
+          }
+        });
       }
 
-      afficherVideo(document.getElementById("videoPrincipale"), videoPrincipaleAffichee, true);
+      function initialiserVideos() {
+        var videoPrincipaleDemandee = videoDepuisUrl();
+        var videoPrincipaleAffichee = videoPrincipaleDemandee || VIDEO_PRINCIPALE_URL;
 
-      var videosDemos = {
-        demo1: VIDEO_DEMO_1,
-        demo2: VIDEO_DEMO_2,
-        demo3: VIDEO_DEMO_3
-      };
-
-      Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (conteneur) {
-        var cle = conteneur.getAttribute("data-video");
-        if (cle && cle !== "main") {
-          afficherVideo(conteneur, videosDemos[cle], false);
+        if (videoPrincipaleDemandee) {
+          console.info("Vidéo principale chargée depuis le paramètre ?video= : " + videoPrincipaleDemandee);
         }
-      });
+
+        afficherVideo(document.getElementById("videoPrincipale"), videoPrincipaleAffichee);
+
+        var videosDemos = {
+          demo1: VIDEO_DEMO_1,
+          demo2: VIDEO_DEMO_2,
+          demo3: VIDEO_DEMO_3
+        };
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (conteneur) {
+          var cle = conteneur.getAttribute("data-video");
+          if (cle && cle !== "main") {
+            afficherVideo(conteneur, videosDemos[cle]);
+          }
+        });
+      }
 
       /* ---------- Formulaire → Google Sheets ---------- */
-      (function initFormulaire() {
+      function initialiserFormulaire() {
         var formulaire = document.getElementById("auditForm");
         if (!formulaire) {
-          return;
+          return null;
         }
 
         var bouton = document.getElementById("submitBtn");
         var etiquette = bouton ? bouton.querySelector(".btn-label") : null;
-        var etiquetteInitiale = etiquette ? etiquette.textContent : "";
         var zoneStatut = document.getElementById("formStatus");
         var panneauSucces = document.getElementById("formSuccess");
         var nomSucces = document.getElementById("successName");
         var boutonReset = document.getElementById("resetFormBtn");
-        var champApproche = document.getElementById("approche");
+        var champApproche = formulaire.elements["approche"];
         var champPage = formulaire.elements["page"];
+        var champLangue = formulaire.elements["langue"];
         var champPiege = formulaire.elements["site_web"];
+        var champNom = formulaire.elements["nom"];
+        var champPrenom = formulaire.elements["prenom"];
+        var champEmail = formulaire.elements["email"];
         var champTelephone = formulaire.elements["telephone"];
+        var champUrlBlog = formulaire.elements["url_blog"];
         var contexteApproche = document.getElementById("formContext");
         var libelleApproche = document.getElementById("formContextLabel");
         var enCours = false;
+        var statutActuel = null;
+
+        function definirValidite(champ, valide, message) {
+          if (!champ) {
+            return;
+          }
+          champ.setCustomValidity(valide ? "" : message);
+        }
+
+        function verifierNom() {
+          if (!champNom) {
+            return;
+          }
+          definirValidite(champNom, champNom.value.trim() !== "", t("form.errors.nom"));
+        }
+
+        function verifierPrenom() {
+          if (!champPrenom) {
+            return;
+          }
+          definirValidite(champPrenom, champPrenom.value.trim() !== "", t("form.errors.prenom"));
+        }
+
+        function verifierEmail() {
+          if (!champEmail) {
+            return;
+          }
+          var valeur = champEmail.value.trim();
+          definirValidite(champEmail, estEmailValide(valeur), t("form.errors.email"));
+        }
+
+        function verifierTelephone() {
+          if (!champTelephone) {
+            return;
+          }
+
+          var valeur = champTelephone.value.trim();
+          var chiffres = valeur.replace(/\D/g, "");
+          var caracteresValides = /^[0-9+().\-\s]+$/.test(valeur);
+          var valide = Boolean(valeur) && caracteresValides && chiffres.length >= 6 && chiffres.length <= 15;
+
+          definirValidite(champTelephone, valide, t("form.errors.telephone"));
+        }
+
+        function verifierUrlBlog(normaliser) {
+          if (!champUrlBlog) {
+            return;
+          }
+
+          var brut = champUrlBlog.value.trim();
+          if (!brut) {
+            champUrlBlog.setCustomValidity(t("form.errors.urlRequired"));
+            return;
+          }
+
+          var normalisee = normaliserUrlBlog(brut);
+          if (!normalisee || normalisee.length > 500) {
+            champUrlBlog.setCustomValidity(t("form.errors.urlInvalid"));
+            return;
+          }
+
+          if (normaliser) {
+            champUrlBlog.value = normalisee;
+          }
+
+          champUrlBlog.setCustomValidity("");
+        }
+
+        function verifierTousLesChamps(normaliserUrl) {
+          verifierNom();
+          verifierPrenom();
+          verifierEmail();
+          verifierTelephone();
+          verifierUrlBlog(Boolean(normaliserUrl));
+        }
+
+        if (champNom) {
+          champNom.addEventListener("input", verifierNom);
+        }
+        if (champPrenom) {
+          champPrenom.addEventListener("input", verifierPrenom);
+        }
+        if (champEmail) {
+          champEmail.addEventListener("input", verifierEmail);
+        }
+        if (champTelephone) {
+          champTelephone.addEventListener("input", verifierTelephone);
+          champTelephone.addEventListener("blur", verifierTelephone);
+        }
+        if (champUrlBlog) {
+          champUrlBlog.addEventListener("input", function () {
+            verifierUrlBlog(false);
+          });
+          champUrlBlog.addEventListener("blur", function () {
+            verifierUrlBlog(true);
+          });
+        }
 
         if (champPage) {
           var pageOrigine = (window.location.protocol === "http:" || window.location.protocol === "https:")
@@ -2819,24 +4138,38 @@
           champPage.value = pageOrigine.slice(0, 500);
         }
 
-        function definirStatut(message, type) {
+        if (champLangue) {
+          champLangue.value = langueCourante;
+        }
+
+        function afficherStatut(cle, parametres) {
+          statutActuel = {
+            cle: cle,
+            parametres: parametres || {}
+          };
+
           if (!zoneStatut) {
             return;
           }
 
-          zoneStatut.textContent = message;
-          zoneStatut.className = "form-status " + (type || "");
+          zoneStatut.textContent = t(cle, statutActuel.parametres);
+          zoneStatut.className = "form-status is-error";
           zoneStatut.hidden = false;
         }
 
-        function effacerStatut() {
-          if (!zoneStatut) {
-            return;
+        function rafraichirStatut() {
+          if (zoneStatut && statutActuel) {
+            zoneStatut.textContent = t(statutActuel.cle, statutActuel.parametres);
           }
+        }
 
-          zoneStatut.textContent = "";
-          zoneStatut.className = "form-status";
-          zoneStatut.hidden = true;
+        function effacerStatut() {
+          statutActuel = null;
+          if (zoneStatut) {
+            zoneStatut.textContent = "";
+            zoneStatut.className = "form-status";
+            zoneStatut.hidden = true;
+          }
         }
 
         function definirChargement(chargement) {
@@ -2847,35 +4180,9 @@
           bouton.disabled = Boolean(chargement);
           bouton.classList.toggle("is-loading", Boolean(chargement));
           if (etiquette) {
-            etiquette.textContent = chargement ? "Envoi en cours…" : etiquetteInitiale;
+            etiquette.textContent = chargement ? t("form.sending") : t("form.submit");
           }
           formulaire.setAttribute("aria-busy", chargement ? "true" : "false");
-        }
-
-        function verifierTelephone() {
-          if (!champTelephone) {
-            return;
-          }
-
-          var valeur = champTelephone.value.trim();
-          if (!valeur) {
-            champTelephone.setCustomValidity("");
-            return;
-          }
-
-          var chiffres = valeur.replace(/\D/g, "");
-          var caracteresValides = /^[0-9+().\-\s]+$/.test(valeur);
-
-          if (!caracteresValides || chiffres.length < 6 || chiffres.length > 15) {
-            champTelephone.setCustomValidity("Saisissez un numéro valide (6 à 15 chiffres, avec indicatif si besoin).");
-          } else {
-            champTelephone.setCustomValidity("");
-          }
-        }
-
-        if (champTelephone) {
-          champTelephone.addEventListener("input", verifierTelephone);
-          champTelephone.addEventListener("blur", verifierTelephone);
         }
 
         function afficherSucces(prenom) {
@@ -2885,6 +4192,7 @@
 
           effacerStatut();
           formulaire.hidden = true;
+
           if (panneauSucces) {
             panneauSucces.hidden = false;
 
@@ -2902,30 +4210,42 @@
           }
         }
 
+        function cleErreurServeur(code) {
+          return CLES_ERREUR_SERVEUR[code] || "form.errors.server";
+        }
+
         if (boutonReset) {
           boutonReset.addEventListener("click", function () {
             formulaire.reset();
-            if (champTelephone) {
-              champTelephone.setCustomValidity("");
+
+            if (champLangue) {
+              champLangue.value = langueCourante;
             }
+
             if (champApproche) {
               champApproche.value = "";
             }
+
             if (contexteApproche) {
               contexteApproche.hidden = true;
             }
+
             if (libelleApproche) {
               libelleApproche.textContent = "";
             }
+
             if (panneauSucces) {
               panneauSucces.hidden = true;
             }
+
             if (nomSucces) {
               nomSucces.textContent = "";
             }
+
             formulaire.hidden = false;
             definirChargement(false);
             effacerStatut();
+            verifierTousLesChamps(false);
 
             var premierChamp = document.getElementById("nom");
             if (premierChamp) {
@@ -2960,7 +4280,7 @@
             return;
           }
 
-          verifierTelephone();
+          verifierTousLesChamps(true);
 
           if (!formulaire.checkValidity()) {
             formulaire.reportValidity();
@@ -2977,10 +4297,7 @@
           var webhook = nettoyerTexte(GOOGLE_SHEET_WEBHOOK_URL);
 
           if (!webhook || webhook.indexOf("REMPLACER") !== -1) {
-            definirStatut(
-              "Le formulaire n'est pas encore activé. Écrivez-moi directement à " + CONTACT_EMAIL + ".",
-              "is-error"
-            );
+            afficherStatut("form.errors.notConfigured", { email: CONTACT_EMAIL });
             console.error("GOOGLE_SHEET_WEBHOOK_URL n'est pas renseignée. Voir le guide de déploiement.");
             return;
           }
@@ -2990,10 +4307,12 @@
             prenom: formulaire.elements["prenom"].value.trim(),
             email: formulaire.elements["email"].value.trim(),
             telephone: formulaire.elements["telephone"].value.trim(),
+            url_blog: normaliserUrlBlog(formulaire.elements["url_blog"].value) || formulaire.elements["url_blog"].value.trim(),
             approche: formulaire.elements["approche"].value.trim(),
             page: (window.location.protocol === "http:" || window.location.protocol === "https:")
               ? window.location.href.slice(0, 500)
               : (document.referrer || "Google Sites").slice(0, 500),
+            langue: langueCourante,
             site_web: ""
           };
 
@@ -3004,7 +4323,7 @@
           var controleur = new AbortController();
           var minuterie = window.setTimeout(function () {
             controleur.abort();
-          }, 20000);
+          }, 30000);
 
           /*
             Content-Type text/plain : le corps reste du JSON, mais la requête
@@ -3032,6 +4351,7 @@
                 if (!reponse.ok) {
                   var erreurHttp = new Error("Le serveur a répondu avec le code " + reponse.status + ".");
                   erreurHttp.name = "ErreurServeur";
+                  erreurHttp.code = "INTERNAL";
                   throw erreurHttp;
                 }
 
@@ -3042,6 +4362,7 @@
                       : "La demande n'a pas été confirmée par le serveur."
                   );
                   erreurMetier.name = "ErreurServeur";
+                  erreurMetier.code = resultat && resultat.code ? String(resultat.code) : "";
                   throw erreurMetier;
                 }
 
@@ -3055,20 +4376,12 @@
               console.error("Erreur lors de l'envoi du formulaire :", erreur);
 
               if (erreur && erreur.name === "AbortError") {
-                definirStatut(
-                  "Le serveur met trop de temps à répondre. Réessayez dans un instant, ou écrivez-moi à " + CONTACT_EMAIL + ".",
-                  "is-error"
-                );
+                afficherStatut("form.errors.timeout", { email: CONTACT_EMAIL });
               } else if (erreur && erreur.name === "ErreurServeur") {
-                definirStatut(
-                  erreur.message + " Vous pouvez aussi m'écrire à " + CONTACT_EMAIL + ".",
-                  "is-error"
-                );
+                var cle = cleErreurServeur(erreur.code);
+                afficherStatut(cle, { email: CONTACT_EMAIL });
               } else {
-                definirStatut(
-                  "Votre demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-moi à " + CONTACT_EMAIL + ".",
-                  "is-error"
-                );
+                afficherStatut("form.errors.network", { email: CONTACT_EMAIL });
               }
             })
             .finally(function () {
@@ -3077,8 +4390,39 @@
               definirChargement(false);
             });
         });
-      })();
+
+        verifierTousLesChamps(false);
+
+        return {
+          rafraichirLangue: function () {
+            if (champLangue) {
+              champLangue.value = langueCourante;
+            }
+
+            if (etiquette) {
+              etiquette.textContent = enCours ? t("form.sending") : t("form.submit");
+            }
+
+            verifierTousLesChamps(false);
+            rafraichirStatut();
+          }
+        };
+      }
+
+      /* ---------- Initialisation ---------- */
+      langueCourante = determinerLangueInitiale();
+
+      // Capture les textes français AVANT toute traduction / tout rendu dynamique.
+      initialiserTraductionsStatiques();
+
+      initialiserVideos();
+      controleurFormulaire = initialiserFormulaire();
+      initialiserSelecteurLangue();
+
+      // Applique la langue initiale (URL, localStorage, français par défaut).
+      appliquerLangue(langueCourante, { persist: true, updateUrl: false });
     })();
+
   </script>
 </body>
 </html>
