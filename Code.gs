@@ -7,7 +7,7 @@
  *  Dans Google Sheets : Extensions > Apps Script.
  *  Remplacez tout le contenu par ce fichier, puis enregistrez.
  *
- *  Déploiement (version 2) :
+ *  Déploiement (version 3) :
  *  - Coller ce fichier, enregistrer.
  *  - Exécuter une fois « testerEnregistrement » pour autoriser les
  *    nouvelles permissions (MailApp + requêtes externes optionnelles).
@@ -21,7 +21,8 @@
  *  - email de remerciement envoyé immédiatement au prospect ;
  *  - suivi de l'email et préparation du deuxième email (audit du blog) ;
  *  - validation d'email renforcée, avec vérification MX optionnelle ;
- *  - envoi de l'email dans la langue du prospect (fr / en / es / ar).
+ *  - envoi de l'email dans la langue du prospect (fr / en / es / ar) ;
+ *  - preuve de consentement : acceptation, horodatage ISO et version.
  * ============================================================
  */
 
@@ -51,6 +52,10 @@ var VERIFY_EMAIL_MX = false;
 // Exemple : https://dns.google/resolve?name=...&type=MX
 var DNS_MX_ENDPOINT = "https://dns.google/resolve";
 
+// Version des conditions et de la politique de confidentialité publiées.
+// À tenir alignée avec la variable CONSENT_VERSION du HTML.
+var CONSENT_VERSION = "v1.0-2026-12";
+
 // Colonnes écrites dans Google Sheets (ne pas modifier sans adapter le HTML).
 var HEADERS = [
   "Date et heure",
@@ -63,7 +68,10 @@ var HEADERS = [
   "Page d'origine",
   "Langue",
   "Email remerciement",
-  "Statut audit"
+  "Statut audit",
+  "Consentement accepté",
+  "Horodatage consentement",
+  "Version consentement"
 ];
 
 var LARGEURS_COLONNES = {
@@ -77,7 +85,10 @@ var LARGEURS_COLONNES = {
   "Page d'origine": 300,
   "Langue": 90,
   "Email remerciement": 240,
-  "Statut audit": 190
+  "Statut audit": 190,
+  "Consentement accepté": 170,
+  "Horodatage consentement": 200,
+  "Version consentement": 170
 };
 
 // Statut initial de la colonne « Statut audit ».
@@ -132,7 +143,7 @@ var EMAIL_TEMPLATES = {
 function doGet() {
   return reponse_({
     ok: true,
-    version: "2",
+    version: "3",
     service: "Formulaire landing page",
     message: "Web App prêt à recevoir des demandes.",
     fonctionnalites: [
@@ -140,7 +151,8 @@ function doGet() {
       "email_remerciement",
       "colonnes_suivi",
       "verification_mx_optionnelle",
-      "langues_fr_en_es_ar"
+      "langues_fr_en_es_ar",
+      "consentement_preuve"
     ]
   });
 }
@@ -169,7 +181,10 @@ function doPost(e) {
       url_blog: urlBlogBrute.slice(0, 500),
       approche: nettoyer_(donnees.approche, 100) || "Non précisée",
       page: nettoyer_(donnees.page, 500),
-      langue: normaliserLangue_(donnees.langue)
+      langue: normaliserLangue_(donnees.lang || donnees.langue),
+      consent_accepted: donnees.consent_accepted === true,
+      consent_timestamp: nettoyer_(donnees.consent_timestamp, 40),
+      consent_version: nettoyer_(donnees.consent_version, 40)
     };
 
     if (urlBlogBrute.length > 500) {
@@ -235,7 +250,10 @@ function testerEnregistrement() {
     url_blog: "https://exemple.com/blog-test",
     approche: "Test manuel",
     page: "Fonction de test Apps Script",
-    langue: "fr"
+    langue: "fr",
+    consent_accepted: true,
+    consent_timestamp: new Date().toISOString(),
+    consent_version: CONSENT_VERSION
   };
 
   var erreur = valider_(lead);
@@ -488,7 +506,37 @@ function valider_(lead) {
     return erreur_("INVALID_URL_BLOG", "Merci d'indiquer une URL de blog valide (http:// ou https://).");
   }
 
+  if (lead.consent_accepted !== true) {
+    return erreur_(
+      "MISSING_CONSENT",
+      "Le consentement aux conditions de l'audit et à la politique de confidentialité est requis."
+    );
+  }
+
+  if (!estHorodatageIso_(lead.consent_timestamp)) {
+    return erreur_(
+      "INVALID_CONSENT_TIMESTAMP",
+      "L'horodatage du consentement est invalide ou manquant."
+    );
+  }
+
+  if (!/^[A-Za-z0-9._-]{1,40}$/.test(lead.consent_version)) {
+    return erreur_("MISSING_CONSENT_VERSION", "La version du consentement est requise ou invalide.");
+  }
+
   return null;
+}
+
+/**
+ * Vérifie qu'un horodatage est au format ISO 8601 UTC produit par le navigateur
+ * (`new Date().toISOString()`), avec ou sans millisecondes.
+ */
+function estHorodatageIso_(valeur) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(valeur)) {
+    return false;
+  }
+
+  return !isNaN(new Date(valeur).getTime());
 }
 
 /**
@@ -767,7 +815,10 @@ function enregistrer_(lead) {
       "Page d'origine": securiserTexte_(lead.page),
       "Langue": lead.langue,
       "Email remerciement": "En cours d'envoi",
-      "Statut audit": STATUT_AUDIT_INITIAL
+      "Statut audit": STATUT_AUDIT_INITIAL,
+      "Consentement accepté": lead.consent_accepted ? "Oui" : "Non",
+      "Horodatage consentement": securiserTexte_(lead.consent_timestamp),
+      "Version consentement": securiserTexte_(lead.consent_version)
     };
 
     var ligne = construireLigne_(infos.colonnes, valeurs);

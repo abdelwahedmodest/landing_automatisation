@@ -25,6 +25,9 @@
       LINKEDIN_URL
       FACEBOOK_URL
       DEFAULT_LANGUAGE (fr / en / es / ar)
+      CONSENT_VERSION
+      LEGAL_TERMS_URL
+      LEGAL_PRIVACY_URL
 
     Le guide complet est fourni avec ce fichier.
     ============================================================
@@ -693,6 +696,7 @@
     }
 
     .video-shell {
+      position: relative;
       padding: 10px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 26px;
@@ -702,10 +706,44 @@
 
     .video-frame {
       position: relative;
+      z-index: 1;
       overflow: hidden;
       aspect-ratio: 16 / 9;
       border-radius: 16px;
       background: #0a1322;
+    }
+
+    .video-frame.has-poster {
+      background: transparent;
+    }
+
+    .video-poster {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .video-shell > .video-poster {
+      inset-block-start: 10px;
+      inset-inline-start: 10px;
+      width: calc(100% - 20px);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+    }
+
+    .demo-media {
+      position: relative;
+    }
+
+    .demo-media > .video-poster {
+      inset: 0;
     }
 
     .video-frame iframe {
@@ -739,6 +777,16 @@
       opacity: 0.35;
       content: "";
       pointer-events: none;
+    }
+
+    .video-frame.has-poster .video-placeholder {
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.08), transparent 57%),
+        linear-gradient(135deg, rgba(19, 34, 58, 0.56) 0%, rgba(10, 19, 34, 0.9) 78%);
+    }
+
+    .video-frame.has-poster .video-placeholder::before {
+      opacity: 0.14;
     }
 
     .video-placeholder > * {
@@ -1815,6 +1863,377 @@
     }
 
     /* ============================================================
+       9 ter. MODALE DE CONSENTEMENT
+       ============================================================ */
+    body.modal-ouverte {
+      overflow: hidden;
+    }
+
+    .consent-modal {
+      width: min(760px, calc(100vw - 1.5rem));
+      max-width: calc(100vw - 1.5rem);
+      max-height: calc(100vh - 1.5rem);
+      max-height: calc(100dvh - 1.5rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      overflow: hidden;
+      box-shadow: 0 36px 90px rgba(4, 10, 20, 0.4);
+    }
+
+    .consent-modal::backdrop {
+      background: rgba(4, 10, 20, 0.78);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+    }
+
+    .consent-panel {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 1.5rem);
+      max-height: calc(100dvh - 1.5rem);
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--white);
+    }
+
+    .consent-header {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 1.7rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--white), #fffaf7);
+    }
+
+    .consent-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .consent-badge {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-top: 0.12rem;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .consent-badge .icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    .consent-header h2 {
+      margin: 0;
+      padding-inline-end: 0.25rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      line-height: 1.22;
+    }
+
+    .consent-close {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin-block-start: -0.35rem;
+      margin-inline-end: -0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .consent-close:hover {
+      border-color: var(--line-strong);
+      background: var(--paper);
+    }
+
+    .consent-close .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .consent-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 1.2rem 1.7rem 1.25rem;
+      scrollbar-gutter: stable;
+    }
+
+    .consent-intro {
+      margin: 0 0 1.05rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .consent-summary {
+      margin: 0;
+    }
+
+    .consent-summary h3 {
+      margin: 0 0 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    .consent-facts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      margin: 0;
+    }
+
+    .consent-facts > div {
+      display: grid;
+      grid-template-columns: minmax(105px, 0.48fr) minmax(0, 1.4fr);
+      align-items: start;
+      gap: 0.9rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #ece3d6;
+      border-radius: 12px;
+      background: var(--paper);
+    }
+
+    .consent-facts dt {
+      color: #6f6558;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.55;
+      text-transform: uppercase;
+    }
+
+    .consent-facts dd {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .consent-facts dd a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .consent-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .consent-legal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .consent-legal-link:hover {
+      border-color: var(--line-strong);
+      background: var(--paper);
+    }
+
+    .consent-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .consent-note .icon {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin-top: 0.12rem;
+      color: var(--accent-dark);
+    }
+
+    .consent-footer {
+      flex: 0 0 auto;
+      padding: 1.05rem 1.7rem 1.4rem;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: var(--ink);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+
+    .consent-check input {
+      flex: 0 0 auto;
+      width: 1.12rem;
+      height: 1.12rem;
+      margin-top: 0.14rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .consent-check .required {
+      color: var(--accent-dark);
+    }
+
+    .consent-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .consent-actions .btn {
+      min-width: 150px;
+    }
+
+    .consent-actions .btn[disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .consent-legal-link:focus-visible,
+    .consent-close:focus-visible,
+    .consent-check input:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 3px;
+    }
+
+    .consent-modal[open] {
+      animation: consent-modal-in 0.18s ease-out;
+    }
+
+    @keyframes consent-modal-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    html[lang="ar"] .consent-header h2,
+    html[lang="ar"] .consent-facts dt,
+    html[lang="ar"] .consent-close,
+    html[lang="ar"] .consent-legal-link,
+    html[lang="ar"] .consent-check {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[lang="ar"] .consent-header h2 {
+      line-height: 1.4;
+    }
+
+    html[lang="ar"] .consent-body {
+      line-height: 1.85;
+    }
+
+    @media (max-width: 680px) {
+      .consent-modal {
+        width: calc(100vw - 1rem);
+        max-width: calc(100vw - 1rem);
+        max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - 1rem);
+        border-radius: 20px;
+      }
+
+      .consent-panel {
+        max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - 1rem);
+        border-radius: 20px;
+      }
+
+      .consent-header {
+        padding: 1.1rem 1.15rem 0.9rem;
+      }
+
+      .consent-body {
+        padding: 1rem 1.15rem 1.1rem;
+      }
+
+      .consent-footer {
+        padding: 0.95rem 1.15rem 1.15rem;
+      }
+
+      .consent-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+      }
+
+      .consent-actions .btn {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .consent-heading {
+        gap: 0.65rem;
+      }
+
+      .consent-badge {
+        width: 36px;
+        height: 36px;
+      }
+
+      .consent-header h2 {
+        font-size: 1.15rem;
+      }
+
+      .consent-actions {
+        flex-direction: column-reverse;
+      }
+
+      .consent-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .consent-modal[open] {
+        animation: none;
+      }
+    }
+
+    /* ============================================================
        10. RESPONSIVE
        ============================================================ */
     @media (max-width: 1020px) {
@@ -1977,6 +2396,13 @@
       .video-shell {
         padding: 7px;
         border-radius: 22px;
+      }
+
+      .video-shell > .video-poster {
+        inset-block-start: 7px;
+        inset-inline-start: 7px;
+        width: calc(100% - 14px);
+        border-radius: 14px;
       }
 
       .video-frame {
@@ -2182,9 +2608,10 @@
 
         <div class="hero-media">
           <div class="video-shell">
+            <img class="video-poster" src="1.jpeg" alt="" aria-hidden="true" loading="eager" decoding="async" />
             <!-- REMPLACER ICI : la vidéo principale (variable VIDEO_PRINCIPALE_URL dans le script). -->
             <div
-              class="video-frame"
+              class="video-frame has-poster"
               id="videoPrincipale"
               data-video="main"
             ></div>
@@ -2322,9 +2749,10 @@
         <div class="demo-grid">
           <article class="demo-card">
             <div class="demo-media">
+              <img class="video-poster" src="3.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
               <!-- REMPLACER ICI : VIDÉO_DEMO_1 -->
               <div
-                class="video-frame video-frame--demo"
+                class="video-frame video-frame--demo has-poster"
                 data-video="demo1"
               ></div>
             </div>
@@ -2342,9 +2770,10 @@
 
           <article class="demo-card">
             <div class="demo-media">
+              <img class="video-poster" src="2.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
               <!-- REMPLACER ICI : VIDÉO_DEMO_2 -->
               <div
-                class="video-frame video-frame--demo"
+                class="video-frame video-frame--demo has-poster"
                 data-video="demo2"
               ></div>
             </div>
@@ -2362,9 +2791,10 @@
 
           <article class="demo-card">
             <div class="demo-media">
+              <img class="video-poster" src="4.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
               <!-- REMPLACER ICI : VIDÉO_DEMO_3 -->
               <div
-                class="video-frame video-frame--demo"
+                class="video-frame video-frame--demo has-poster"
                 data-video="demo3"
               ></div>
             </div>
@@ -2735,6 +3165,110 @@
     </div>
   </footer>
 
+  <!-- ============================================================
+       9. MODALE DE CONSENTEMENT LÉGAL
+       ============================================================ -->
+  <dialog
+    class="consent-modal"
+    id="consentModal"
+    aria-labelledby="consentTitle"
+    aria-describedby="consentIntro"
+    aria-modal="true"
+  >
+    <div class="consent-panel">
+      <div class="consent-header">
+        <div class="consent-heading">
+          <span class="consent-badge" aria-hidden="true">
+            <svg class="icon"><use href="#i-lock"></use></svg>
+          </span>
+          <h2 id="consentTitle" tabindex="-1">Consentement &amp; conditions de traitement des données</h2>
+        </div>
+        <button class="consent-close" type="button" id="consentCloseBtn" aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="consent-body">
+        <p class="consent-intro" id="consentIntro">
+          Avant d'envoyer votre demande, lisez ce résumé et acceptez les conditions de l'audit et la politique de confidentialité.
+        </p>
+
+        <section class="consent-summary" id="consentSummary" aria-labelledby="consentSummaryTitle">
+          <h3 id="consentSummaryTitle">En résumé</h3>
+          <dl class="consent-facts">
+            <div>
+              <dt>Finalité</dt>
+              <dd>Prise de contact pour organiser votre audit gratuit de 20 minutes et préparer l'audit de votre blog.</dd>
+            </div>
+            <div>
+              <dt>Base légale</dt>
+              <dd>Votre consentement (article 6.1.a du RGPD).</dd>
+            </div>
+            <div>
+              <dt>Responsable du traitement</dt>
+              <dd><span data-brand-name>Votre Marque</span></dd>
+            </div>
+            <div>
+              <dt>Données concernées</dt>
+              <dd>Nom, prénom, email, téléphone, URL du blog, langue, date/heure et preuve de consentement.</dd>
+            </div>
+            <div>
+              <dt>Destinataires</dt>
+              <dd>Votre demande est enregistrée et traitée via Google Sheets et Google Apps Script ; l'envoi des emails utilise la messagerie Google. Ces prestataires techniques agissent comme sous-traitants.</dd>
+            </div>
+            <div>
+              <dt>Durée de conservation</dt>
+              <dd>24 mois à compter du dernier contact, sauf obligation légale contraire.</dd>
+            </div>
+            <div>
+              <dt>Vos droits</dt>
+              <dd>Accès, rectification, effacement, limitation, opposition et retrait du consentement. Vous pouvez nous contacter via l'adresse ci-dessous.</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a href="mailto:contact@votre-domaine.com" data-link="email"><span data-email-text>contact@votre-domaine.com</span></a></dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="consent-links">
+          <a
+            class="consent-legal-link"
+            href="https://abdelwahedmodest.github.io/landing_automatisation/conditions-audit.html"
+            data-consent-link="terms"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Conditions générales / Contrat d'audit</a>
+          <a
+            class="consent-legal-link"
+            href="https://abdelwahedmodest.github.io/landing_automatisation/politique-confidentialite.html"
+            data-consent-link="privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Politique de confidentialité</a>
+        </div>
+
+        <p class="consent-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span>Aucune donnée n'est envoyée avant votre validation.</span>
+        </p>
+      </div>
+
+      <div class="consent-footer">
+        <label class="consent-check" for="consentCheckbox">
+          <input type="checkbox" id="consentCheckbox" aria-required="true">
+          <span>J'ai lu et j'accepte les conditions de l'audit et la politique de confidentialité <span class="required" aria-hidden="true">*</span></span>
+        </label>
+        <div class="consent-actions">
+          <button class="btn btn-quiet" type="button" id="consentCancelBtn">Annuler</button>
+          <button class="btn btn-primary" type="button" id="consentAcceptBtn" disabled>Accepter et envoyer</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     /* ============================================================
        RÉGLAGES À PERSONNALISER
@@ -2774,6 +3308,17 @@
     // 6) Langue par défaut si aucun choix n'est enregistré ni passé dans l'URL.
     //    Valeurs possibles : "fr", "en", "es", "ar".
     var DEFAULT_LANGUAGE = "fr";
+
+    // 7) Consentement légal et pages dédiées.
+    //    La version de consentement est enregistrée avec chaque demande.
+    //    Mettez-la à jour (ainsi que celle de Code.gs) si vous modifiez les
+    //    conditions ou la politique de confidentialité.
+    var CONSENT_VERSION = "v1.0-2026-12";
+
+    //    URL complètes des pages légales, ouvertes dans un nouvel onglet.
+    //    Remplacez-les si vous changez de domaine ou d'hébergement.
+    var LEGAL_TERMS_URL = "https://abdelwahedmodest.github.io/landing_automatisation/conditions-audit.html";
+    var LEGAL_PRIVACY_URL = "https://abdelwahedmodest.github.io/landing_automatisation/politique-confidentialite.html";
 
     /* ============================================================
    TRADUCTIONS — FR / EN / ES / AR
@@ -2896,7 +3441,31 @@ var I18N_SOURCE = {
     "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "Automate publishing and distribution. Keep editorial control.",
     "Liens de contact": "Contact links",
     "Automatisation de contenu · Make.com & scripts sur mesure": "Content automation · Make.com & custom scripts",
-    ". Tous droits réservés.": ". All rights reserved."
+    ". Tous droits réservés.": ". All rights reserved.",
+    "24 mois à compter du dernier contact, sauf obligation légale contraire.": "24 months from the last contact, unless a legal obligation requires otherwise.",
+    "Accepter et envoyer": "Accept and send",
+    "Accès, rectification, effacement, limitation, opposition et retrait du consentement. Vous pouvez nous contacter via l'adresse ci-dessous.": "Access, rectification, erasure, restriction, objection and withdrawal of consent. You can contact us at the address below.",
+    "Annuler": "Cancel",
+    "Aucune donnée n'est envoyée avant votre validation.": "No data is sent before you confirm.",
+    "Avant d'envoyer votre demande, lisez ce résumé et acceptez les conditions de l'audit et la politique de confidentialité.": "Before sending your request, please read this summary and accept the audit terms and the privacy policy.",
+    "Base légale": "Legal basis",
+    "Conditions générales / Contrat d'audit": "Terms and conditions / Audit agreement",
+    "Consentement & conditions de traitement des données": "Consent & data processing terms",
+    "Contact": "Contact",
+    "Destinataires": "Recipients",
+    "Données concernées": "Data concerned",
+    "Durée de conservation": "Retention period",
+    "En résumé": "In short",
+    "Fermer": "Close",
+    "Finalité": "Purpose",
+    "J'ai lu et j'accepte les conditions de l'audit et la politique de confidentialité": "I have read and accept the audit terms and the privacy policy",
+    "Nom, prénom, email, téléphone, URL du blog, langue, date/heure et preuve de consentement.": "First name, last name, email, phone, blog URL, language, date/time and proof of consent.",
+    "Politique de confidentialité": "Privacy policy",
+    "Prise de contact pour organiser votre audit gratuit de 20 minutes et préparer l'audit de votre blog.": "Contacting you to arrange your free 20-minute audit and prepare the audit of your blog.",
+    "Responsable du traitement": "Data controller",
+    "Vos droits": "Your rights",
+    "Votre consentement (article 6.1.a du RGPD).": "Your consent (Article 6(1)(a) GDPR).",
+    "Votre demande est enregistrée et traitée via Google Sheets et Google Apps Script ; l'envoi des emails utilise la messagerie Google. Ces prestataires techniques agissent comme sous-traitants.": "Your request is stored and processed via Google Sheets and Google Apps Script; emails are sent through Google's messaging service. These technical providers act as processors."
   },
   "es": {
     "Aller au contenu": "Ir al contenido",
@@ -3013,7 +3582,31 @@ var I18N_SOURCE = {
     "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "Automatice la publicación y la difusión. Mantenga el control editorial.",
     "Liens de contact": "Enlaces de contacto",
     "Automatisation de contenu · Make.com & scripts sur mesure": "Automatización de contenido · Make.com y scripts a medida",
-    ". Tous droits réservés.": ". Todos los derechos reservados."
+    ". Tous droits réservés.": ". Todos los derechos reservados.",
+    "24 mois à compter du dernier contact, sauf obligation légale contraire.": "24 meses desde el último contacto, salvo obligación legal en contrario.",
+    "Accepter et envoyer": "Aceptar y enviar",
+    "Accès, rectification, effacement, limitation, opposition et retrait du consentement. Vous pouvez nous contacter via l'adresse ci-dessous.": "Acceso, rectificación, supresión, limitación, oposición y retirada del consentimiento. Puede contactarnos en la dirección indicada a continuación.",
+    "Annuler": "Cancelar",
+    "Aucune donnée n'est envoyée avant votre validation.": "No se envían datos hasta que lo confirme.",
+    "Avant d'envoyer votre demande, lisez ce résumé et acceptez les conditions de l'audit et la politique de confidentialité.": "Antes de enviar su solicitud, lea este resumen y acepte las condiciones de la auditoría y la política de privacidad.",
+    "Base légale": "Base legal",
+    "Conditions générales / Contrat d'audit": "Condiciones generales / Contrato de auditoría",
+    "Consentement & conditions de traitement des données": "Consentimiento y condiciones del tratamiento de datos",
+    "Contact": "Contacto",
+    "Destinataires": "Destinatarios",
+    "Données concernées": "Datos tratados",
+    "Durée de conservation": "Plazo de conservación",
+    "En résumé": "En resumen",
+    "Fermer": "Cerrar",
+    "Finalité": "Finalidad",
+    "J'ai lu et j'accepte les conditions de l'audit et la politique de confidentialité": "He leído y acepto las condiciones de la auditoría y la política de privacidad",
+    "Nom, prénom, email, téléphone, URL du blog, langue, date/heure et preuve de consentement.": "Nombre, apellido, correo electrónico, teléfono, URL del blog, idioma, fecha/hora y prueba de consentimiento.",
+    "Politique de confidentialité": "Política de privacidad",
+    "Prise de contact pour organiser votre audit gratuit de 20 minutes et préparer l'audit de votre blog.": "Contactarle para organizar su auditoría gratuita de 20 minutos y preparar la auditoría de su blog.",
+    "Responsable du traitement": "Responsable del tratamiento",
+    "Vos droits": "Sus derechos",
+    "Votre consentement (article 6.1.a du RGPD).": "Su consentimiento (artículo 6.1.a del RGPD).",
+    "Votre demande est enregistrée et traitée via Google Sheets et Google Apps Script ; l'envoi des emails utilise la messagerie Google. Ces prestataires techniques agissent comme sous-traitants.": "Su solicitud se registra y trata mediante Google Sheets y Google Apps Script; el envío de correos utiliza el servicio de mensajería de Google. Estos proveedores técnicos actúan como encargados del tratamiento."
   },
   "ar": {
     "Aller au contenu": "الانتقال إلى المحتوى",
@@ -3130,7 +3723,31 @@ var I18N_SOURCE = {
     "Automatisez la publication et la diffusion. Gardez le contrôle éditorial.": "أتمتوا النشر والتوزيع. واحتفظوا بالسيطرة التحريرية.",
     "Liens de contact": "روابط التواصل",
     "Automatisation de contenu · Make.com & scripts sur mesure": "أتمتة المحتوى · Make.com وسكريبتات مخصّصة",
-    ". Tous droits réservés.": ". جميع الحقوق محفوظة."
+    ". Tous droits réservés.": ". جميع الحقوق محفوظة.",
+    "24 mois à compter du dernier contact, sauf obligation légale contraire.": "24 شهراً من تاريخ آخر تواصل، ما لم يقتضِ واجب قانوني خلاف ذلك.",
+    "Accepter et envoyer": "أوافق وأرسل",
+    "Accès, rectification, effacement, limitation, opposition et retrait du consentement. Vous pouvez nous contacter via l'adresse ci-dessous.": "الوصول والتصحيح والمحو والتقييد والاعتراض وسحب الموافقة. يمكنكم التواصل معنا عبر العنوان أدناه.",
+    "Annuler": "إلغاء",
+    "Aucune donnée n'est envoyée avant votre validation.": "لا تُرسل أي بيانات قبل تأكيدكم.",
+    "Avant d'envoyer votre demande, lisez ce résumé et acceptez les conditions de l'audit et la politique de confidentialité.": "قبل إرسال طلبكم، يرجى الاطلاع على هذا الملخص والموافقة على شروط التدقيق وسياسة الخصوصية.",
+    "Base légale": "الأساس القانوني",
+    "Conditions générales / Contrat d'audit": "الشروط العامة / اتفاق التدقيق",
+    "Consentement & conditions de traitement des données": "الموافقة وشروط معالجة البيانات",
+    "Contact": "التواصل",
+    "Destinataires": "المستفيدون",
+    "Données concernées": "البيانات المعنية",
+    "Durée de conservation": "مدة الاحتفاظ",
+    "En résumé": "باختصار",
+    "Fermer": "إغلاق",
+    "Finalité": "الغرض",
+    "J'ai lu et j'accepte les conditions de l'audit et la politique de confidentialité": "قرأت شروط التدقيق وسياسة الخصوصية وأوافق عليهما",
+    "Nom, prénom, email, téléphone, URL du blog, langue, date/heure et preuve de consentement.": "الاسم الأول واسم العائلة والبريد الإلكتروني والهاتف ورابط المدونة واللغة والتاريخ والوقت وإثبات الموافقة.",
+    "Politique de confidentialité": "سياسة الخصوصية",
+    "Prise de contact pour organiser votre audit gratuit de 20 minutes et préparer l'audit de votre blog.": "التواصل معكم لتنظيم تدقيقكم المجاني لمدة 20 دقيقة وتجهيز تدقيق مدونتكم.",
+    "Responsable du traitement": "المسؤول عن المعالجة",
+    "Vos droits": "حقوقكم",
+    "Votre consentement (article 6.1.a du RGPD).": "موافقتكم (المادة 6.1.a من اللائحة العامة لحماية البيانات).",
+    "Votre demande est enregistrée et traitée via Google Sheets et Google Apps Script ; l'envoi des emails utilise la messagerie Google. Ces prestataires techniques agissent comme sous-traitants.": "يُسجَّل طلبكم ويُعالج عبر Google Sheets وGoogle Apps Script؛ ويُستخدم نظام البريد في Google لإرسال الرسائل. يعمل هؤلاء المزوّدون التقنيون بصفة معالجين."
   }
 };
 
@@ -3169,7 +3786,8 @@ var I18N_KEYS = {
     "form.errors.timeout": "Le serveur met trop de temps à répondre. Réessayez dans un instant, ou écrivez-moi à {email}.",
     "form.errors.network": "Votre demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez-moi à {email}.",
     "form.errors.server": "La demande n'a pas été confirmée par le serveur. Réessayez ou écrivez-moi à {email}.",
-    "form.errors.busy": "Le serveur est très sollicité. Réessayez dans un instant, ou écrivez-moi à {email}."
+    "form.errors.busy": "Le serveur est très sollicité. Réessayez dans un instant, ou écrivez-moi à {email}.",
+    "form.errors.consent": "Le consentement n'a pas pu être vérifié. Rechargez la page, acceptez à nouveau les conditions, puis réessayez."
   },
   "en": {
     "meta.title": "Content automation",
@@ -3205,7 +3823,8 @@ var I18N_KEYS = {
     "form.errors.timeout": "The server is taking too long to respond. Please try again shortly, or email me at {email}.",
     "form.errors.network": "Your request could not be sent. Check your connection and try again, or email me at {email}.",
     "form.errors.server": "The request was not confirmed by the server. Please try again or email me at {email}.",
-    "form.errors.busy": "The server is very busy. Please try again shortly, or email me at {email}."
+    "form.errors.busy": "The server is very busy. Please try again shortly, or email me at {email}.",
+    "form.errors.consent": "Consent could not be verified. Please reload the page, accept the terms again, then try again."
   },
   "es": {
     "meta.title": "Automatización de contenido",
@@ -3241,7 +3860,8 @@ var I18N_KEYS = {
     "form.errors.timeout": "El servidor tarda demasiado en responder. Vuelva a intentarlo en un momento o escríbame a {email}.",
     "form.errors.network": "No se pudo enviar su solicitud. Compruebe su conexión e inténtelo de nuevo o escríbame a {email}.",
     "form.errors.server": "El servidor no confirmó la solicitud. Vuelva a intentarlo o escríbame a {email}.",
-    "form.errors.busy": "El servidor está muy ocupado. Vuelva a intentarlo en un momento o escríbame a {email}."
+    "form.errors.busy": "El servidor está muy ocupado. Vuelva a intentarlo en un momento o escríbame a {email}.",
+    "form.errors.consent": "No se pudo verificar el consentimiento. Recargue la página, acepte de nuevo las condiciones y vuelva a intentarlo."
   },
   "ar": {
     "meta.title": "أتمتة المحتوى",
@@ -3277,7 +3897,8 @@ var I18N_KEYS = {
     "form.errors.timeout": "يستغرق الخادم وقتاً طويلاً للرد. حاولوا مجدداً بعد قليل أو راسلوني على {email}.",
     "form.errors.network": "تعذّر إرسال طلبكم. تحققوا من اتصالكم وحاولوا مجدداً أو راسلوني على {email}.",
     "form.errors.server": "لم يؤكّد الخادم الطلب. حاولوا مجدداً أو راسلوني على {email}.",
-    "form.errors.busy": "الخادم مشغول جداً. حاولوا مجدداً بعد قليل أو راسلوني على {email}."
+    "form.errors.busy": "الخادم مشغول جداً. حاولوا مجدداً بعد قليل أو راسلوني على {email}.",
+    "form.errors.consent": "تعذّر التحقق من الموافقة. أعيدوا تحميل الصفحة، ووافقوا على الشروط مجدداً، ثم حاولوا مرة أخرى."
   }
 };
 
@@ -3327,6 +3948,9 @@ var I18N_KEYS = {
         INVALID_PHONE: "form.errors.telephone",
         MISSING_URL_BLOG: "form.errors.urlRequired",
         INVALID_URL_BLOG: "form.errors.urlInvalid",
+        MISSING_CONSENT: "form.errors.consent",
+        INVALID_CONSENT_TIMESTAMP: "form.errors.consent",
+        MISSING_CONSENT_VERSION: "form.errors.consent",
         BUSY: "form.errors.busy",
         INTERNAL: "form.errors.server"
       };
@@ -3688,6 +4312,31 @@ var I18N_KEYS = {
         });
       }
 
+      function construireUrlLangue(url, langue) {
+        try {
+          var cible = new URL(url, window.location.href);
+          cible.searchParams.set("lang", langue);
+          return cible.toString();
+        } catch (error) {
+          return url;
+        }
+      }
+
+      function mettreAJourLiensLegaux(langue) {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-consent-link]"), function (lien) {
+          var cle = lien.getAttribute("data-consent-link");
+          var url = cle === "terms" ? LEGAL_TERMS_URL : (cle === "privacy" ? LEGAL_PRIVACY_URL : "");
+
+          if (!url) {
+            return;
+          }
+
+          lien.setAttribute("href", construireUrlLangue(url, langue));
+          lien.setAttribute("target", "_blank");
+          lien.setAttribute("rel", "noopener noreferrer");
+        });
+      }
+
       function appliquerLangue(langue, options) {
         options = options || {};
         var code = normaliserLangue(langue) || "fr";
@@ -3707,6 +4356,7 @@ var I18N_KEYS = {
         document.title = marque + " — " + t("meta.title");
 
         mettreAJourSelecteurLangue(code);
+        mettreAJourLiensLegaux(code);
 
         var champLangue = document.getElementById("langue");
         if (champLangue) {
@@ -4032,6 +4682,11 @@ var I18N_KEYS = {
         var champUrlBlog = formulaire.elements["url_blog"];
         var contexteApproche = document.getElementById("formContext");
         var libelleApproche = document.getElementById("formContextLabel");
+        var modaleConsentement = document.getElementById("consentModal");
+        var caseConsentement = document.getElementById("consentCheckbox");
+        var boutonAcceptConsentement = document.getElementById("consentAcceptBtn");
+        var boutonAnnulerConsentement = document.getElementById("consentCancelBtn");
+        var boutonFermerConsentement = document.getElementById("consentCloseBtn");
         var enCours = false;
         var statutActuel = null;
 
@@ -4214,6 +4869,243 @@ var I18N_KEYS = {
           return CLES_ERREUR_SERVEUR[code] || "form.errors.server";
         }
 
+        function ouvrirConsentement() {
+          if (!modaleConsentement) {
+            console.error("La modale de consentement est absente du HTML.");
+            return;
+          }
+
+          if (caseConsentement) {
+            caseConsentement.checked = false;
+          }
+
+          if (boutonAcceptConsentement) {
+            boutonAcceptConsentement.disabled = true;
+          }
+
+          if (modaleConsentement.open) {
+            return;
+          }
+
+          if (typeof modaleConsentement.showModal !== "function") {
+            afficherStatut("form.errors.server", { email: CONTACT_EMAIL });
+            console.error("Ce navigateur ne prend pas en charge la modale native <dialog>.");
+            return;
+          }
+
+          try {
+            modaleConsentement.showModal();
+          } catch (error) {
+            console.error("Impossible d'ouvrir la modale de consentement :", error);
+            afficherStatut("form.errors.server", { email: CONTACT_EMAIL });
+            return;
+          }
+
+          document.body.classList.add("modal-ouverte");
+
+          var titre = document.getElementById("consentTitle");
+          if (titre) {
+            try {
+              titre.focus({ preventScroll: true });
+            } catch (error) {
+              titre.focus();
+            }
+          }
+        }
+
+        function fermerConsentement() {
+          if (modaleConsentement && modaleConsentement.open) {
+            modaleConsentement.close("cancel");
+          }
+
+          document.body.classList.remove("modal-ouverte");
+
+          if (caseConsentement) {
+            caseConsentement.checked = false;
+          }
+
+          if (boutonAcceptConsentement) {
+            boutonAcceptConsentement.disabled = true;
+          }
+        }
+
+        function accepterConsentement() {
+          if (!caseConsentement || !caseConsentement.checked || enCours) {
+            return;
+          }
+
+          var horodatageConsentement = new Date().toISOString();
+
+          fermerConsentement();
+          envoyerFormulaire(horodatageConsentement);
+        }
+
+        function envoyerFormulaire(horodatageConsentement) {
+          if (enCours) {
+            return;
+          }
+
+          verifierTousLesChamps(true);
+
+          if (!formulaire.checkValidity()) {
+            formulaire.reportValidity();
+            return;
+          }
+
+          // Piège à bots : si le champ caché est rempli, on n'envoie rien.
+          if (champPiege && champPiege.value) {
+            afficherSucces("");
+            return;
+          }
+
+          var webhook = nettoyerTexte(GOOGLE_SHEET_WEBHOOK_URL);
+
+          if (!webhook || webhook.indexOf("REMPLACER") !== -1) {
+            afficherStatut("form.errors.notConfigured", { email: CONTACT_EMAIL });
+            console.error("GOOGLE_SHEET_WEBHOOK_URL n'est pas renseignée. Voir le guide de déploiement.");
+            return;
+          }
+
+          var timestamp = horodatageConsentement || new Date().toISOString();
+
+          var donnees = {
+            nom: formulaire.elements["nom"].value.trim(),
+            prenom: formulaire.elements["prenom"].value.trim(),
+            email: formulaire.elements["email"].value.trim(),
+            telephone: formulaire.elements["telephone"].value.trim(),
+            url_blog: normaliserUrlBlog(formulaire.elements["url_blog"].value) || formulaire.elements["url_blog"].value.trim(),
+            approche: formulaire.elements["approche"].value.trim(),
+            page: (window.location.protocol === "http:" || window.location.protocol === "https:")
+              ? window.location.href.slice(0, 500)
+              : (document.referrer || "Google Sites").slice(0, 500),
+            langue: langueCourante,
+            lang: langueCourante,
+            consent_accepted: true,
+            consent_timestamp: timestamp,
+            consent_version: CONSENT_VERSION,
+            site_web: ""
+          };
+
+          enCours = true;
+          definirChargement(true);
+          effacerStatut();
+
+          var controleur = new AbortController();
+          var minuterie = window.setTimeout(function () {
+            controleur.abort();
+          }, 30000);
+
+          /*
+            Content-Type text/plain : le corps reste du JSON, mais la requête
+            évite le préflight CORS (OPTIONS) qu'Apps Script ne gère pas.
+          */
+          fetch(webhook, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(donnees),
+            signal: controleur.signal,
+            redirect: "follow"
+          })
+            .then(function (reponse) {
+              return reponse.text().then(function (texte) {
+                var resultat = null;
+
+                try {
+                  resultat = JSON.parse(texte);
+                } catch (error) {
+                  resultat = null;
+                }
+
+                if (!reponse.ok) {
+                  var erreurHttp = new Error("Le serveur a répondu avec le code " + reponse.status + ".");
+                  erreurHttp.name = "ErreurServeur";
+                  erreurHttp.code = "INTERNAL";
+                  throw erreurHttp;
+                }
+
+                if (!resultat || resultat.ok !== true) {
+                  var erreurMetier = new Error(
+                    resultat && resultat.error
+                      ? resultat.error
+                      : "La demande n'a pas été confirmée par le serveur."
+                  );
+                  erreurMetier.name = "ErreurServeur";
+                  erreurMetier.code = resultat && resultat.code ? String(resultat.code) : "";
+                  throw erreurMetier;
+                }
+
+                return resultat;
+              });
+            })
+            .then(function () {
+              afficherSucces(donnees.prenom);
+            })
+            .catch(function (erreur) {
+              console.error("Erreur lors de l'envoi du formulaire :", erreur);
+
+              if (erreur && erreur.name === "AbortError") {
+                afficherStatut("form.errors.timeout", { email: CONTACT_EMAIL });
+              } else if (erreur && erreur.name === "ErreurServeur") {
+                var cle = cleErreurServeur(erreur.code);
+                afficherStatut(cle, { email: CONTACT_EMAIL });
+              } else {
+                afficherStatut("form.errors.network", { email: CONTACT_EMAIL });
+              }
+            })
+            .finally(function () {
+              window.clearTimeout(minuterie);
+              enCours = false;
+              definirChargement(false);
+            });
+        }
+
+        if (modaleConsentement) {
+          modaleConsentement.addEventListener("cancel", function (evenement) {
+            evenement.preventDefault();
+            fermerConsentement();
+          });
+
+          modaleConsentement.addEventListener("click", function (evenement) {
+            if (evenement.target === modaleConsentement) {
+              fermerConsentement();
+            }
+          });
+
+          modaleConsentement.addEventListener("close", function () {
+            document.body.classList.remove("modal-ouverte");
+
+            if (caseConsentement) {
+              caseConsentement.checked = false;
+            }
+
+            if (boutonAcceptConsentement) {
+              boutonAcceptConsentement.disabled = true;
+            }
+          });
+        }
+
+        if (caseConsentement) {
+          caseConsentement.addEventListener("change", function () {
+            if (boutonAcceptConsentement) {
+              boutonAcceptConsentement.disabled = !caseConsentement.checked;
+            }
+          });
+        }
+
+        if (boutonAcceptConsentement) {
+          boutonAcceptConsentement.addEventListener("click", accepterConsentement);
+        }
+
+        if (boutonAnnulerConsentement) {
+          boutonAnnulerConsentement.addEventListener("click", fermerConsentement);
+        }
+
+        if (boutonFermerConsentement) {
+          boutonFermerConsentement.addEventListener("click", fermerConsentement);
+        }
+
         if (boutonReset) {
           boutonReset.addEventListener("click", function () {
             formulaire.reset();
@@ -4294,103 +5186,8 @@ var I18N_KEYS = {
             return;
           }
 
-          var webhook = nettoyerTexte(GOOGLE_SHEET_WEBHOOK_URL);
-
-          if (!webhook || webhook.indexOf("REMPLACER") !== -1) {
-            afficherStatut("form.errors.notConfigured", { email: CONTACT_EMAIL });
-            console.error("GOOGLE_SHEET_WEBHOOK_URL n'est pas renseignée. Voir le guide de déploiement.");
-            return;
-          }
-
-          var donnees = {
-            nom: formulaire.elements["nom"].value.trim(),
-            prenom: formulaire.elements["prenom"].value.trim(),
-            email: formulaire.elements["email"].value.trim(),
-            telephone: formulaire.elements["telephone"].value.trim(),
-            url_blog: normaliserUrlBlog(formulaire.elements["url_blog"].value) || formulaire.elements["url_blog"].value.trim(),
-            approche: formulaire.elements["approche"].value.trim(),
-            page: (window.location.protocol === "http:" || window.location.protocol === "https:")
-              ? window.location.href.slice(0, 500)
-              : (document.referrer || "Google Sites").slice(0, 500),
-            langue: langueCourante,
-            site_web: ""
-          };
-
-          enCours = true;
-          definirChargement(true);
-          effacerStatut();
-
-          var controleur = new AbortController();
-          var minuterie = window.setTimeout(function () {
-            controleur.abort();
-          }, 30000);
-
-          /*
-            Content-Type text/plain : le corps reste du JSON, mais la requête
-            évite le préflight CORS (OPTIONS) qu'Apps Script ne gère pas.
-          */
-          fetch(webhook, {
-            method: "POST",
-            headers: {
-              "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify(donnees),
-            signal: controleur.signal,
-            redirect: "follow"
-          })
-            .then(function (reponse) {
-              return reponse.text().then(function (texte) {
-                var resultat = null;
-
-                try {
-                  resultat = JSON.parse(texte);
-                } catch (error) {
-                  resultat = null;
-                }
-
-                if (!reponse.ok) {
-                  var erreurHttp = new Error("Le serveur a répondu avec le code " + reponse.status + ".");
-                  erreurHttp.name = "ErreurServeur";
-                  erreurHttp.code = "INTERNAL";
-                  throw erreurHttp;
-                }
-
-                if (!resultat || resultat.ok !== true) {
-                  var erreurMetier = new Error(
-                    resultat && resultat.error
-                      ? resultat.error
-                      : "La demande n'a pas été confirmée par le serveur."
-                  );
-                  erreurMetier.name = "ErreurServeur";
-                  erreurMetier.code = resultat && resultat.code ? String(resultat.code) : "";
-                  throw erreurMetier;
-                }
-
-                return resultat;
-              });
-            })
-            .then(function () {
-              afficherSucces(donnees.prenom);
-            })
-            .catch(function (erreur) {
-              console.error("Erreur lors de l'envoi du formulaire :", erreur);
-
-              if (erreur && erreur.name === "AbortError") {
-                afficherStatut("form.errors.timeout", { email: CONTACT_EMAIL });
-              } else if (erreur && erreur.name === "ErreurServeur") {
-                var cle = cleErreurServeur(erreur.code);
-                afficherStatut(cle, { email: CONTACT_EMAIL });
-              } else {
-                afficherStatut("form.errors.network", { email: CONTACT_EMAIL });
-              }
-            })
-            .finally(function () {
-              window.clearTimeout(minuterie);
-              enCours = false;
-              definirChargement(false);
-            });
+          ouvrirConsentement();
         });
-
         verifierTousLesChamps(false);
 
         return {
